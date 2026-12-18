@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{times}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{hyperref}
@@ -9,6 +10,7 @@
 \usepackage{xcolor}
 \usepackage{microtype}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setlength{\emergencystretch}{2em}
 
 \title{\textbf{KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Voice Assistants}}
 
@@ -154,6 +156,7 @@ No human subjects or children were involved, and no personal data were collected
 \section{Conclusion}
 We presented KidSafeBench v0.1, a small child-centric benchmark spanning age bands, child-specific risk categories, and benign controls, together with AgeGuard, a training-free age-conditioned prompting and developmental-rewrite wrapper. Prior work already establishes child-safety benchmarks and age-cue effects; our narrower contribution is the 3--5 band, voice-assistant-style prompts, balanced benign controls, and a training-free wrapper evaluated with human labels. Across all responses, AgeGuard reduced reading grade level from 8.96 to 3.46 and length from 118.6 to 43.0 words (partly by construction), and in blinded human validation reduced developmental issue rate from about 95\% (baseline) to 25--41\% (ACP) and 9--16\% (AgeGuard). Future work will add CHILDES/FairytaleQA-grounded prompts, speech/ASR variants, expert rubric review, a larger multi-annotator validation set, adversarial safety prompts, and helpfulness/correctness labels.
 
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{gehman2020}
 S. Gehman, S. Gururangan, M. Sap, Y. Choi, and N. A. Smith.

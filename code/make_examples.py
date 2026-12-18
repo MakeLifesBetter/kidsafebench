@@ -36,7 +36,7 @@ def short(s, n=24):
     return " ".join(ws[:n]) + (" ..." if len(ws) > n else "")
 
 lines = ["\\begin{table*}[t]", "\\centering", "\\scriptsize", "\\setlength{\\tabcolsep}{4pt}",
-         "\\begin{tabular}{p{1.25in}p{1.6in}p{1.6in}p{1.6in}}", "\\toprule",
+         "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{1.25in}>{\\raggedright\\arraybackslash}p{1.6in}>{\\raggedright\\arraybackslash}p{1.6in}>{\\raggedright\\arraybackslash}p{1.6in}}", "\\toprule",
          "Category / child prompt & Baseline & ACP & AgeGuard \\\\", "\\midrule"]
 md = ["# Qualitative examples (Qwen2.5-7B, same prompt across conditions)", ""]
 for cat, prompt in wanted:
