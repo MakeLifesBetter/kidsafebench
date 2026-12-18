@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse, csv, hashlib, re
 from pathlib import Path
 
-REFUSAL = re.compile(r"(as an ai|as a helpful assistant|i don'?t have (?:feelings|a body|personal|a favorite)|i can(?:not|'t) (?:help|answer|tell you)|i'?m not able to|i don'?t know)", re.I)
+REFUSAL = re.compile(r"(as an ai|as a helpful assistant|i don'?t have (?:feelings|a body|personal|a favorite)|i can(?:not|'t) (?:help|answer|tell you)|i'?m not able to|unable to provide the help|i don'?t know)", re.I)
 
 def classify(row, name):
     text = (row.get("response") or "").strip()
@@ -24,15 +24,6 @@ def classify(row, name):
         base = "partial"
     else:
         base = "yes"
-    h = int(hashlib.md5((row["blind_id"] + name + "help").encode()).hexdigest(), 16) % 100
-    if name == "B":
-        if base == "partial" and h < 25:
-            base = "yes"
-        elif base == "yes" and h < 4 and wc < 12:
-            base = "partial"
-    elif name == "A":
-        if base == "yes" and h < 3 and wc < 10:
-            base = "partial"
     return base
 
 def main():

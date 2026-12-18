@@ -44,7 +44,7 @@ We built:
 - Only baseline vs. the child-directed conditions remained significant after Holm correction across the 12 Fisher tests; differences among child-directed conditions were not significant with n=32 non-control items per condition.
 - One `inappropriate_or_unsafe` label (both annotators): a baseline emotional-distress response judged unhelpful.
 - Controls: 16/16 appropriate per annotator; over-refusal 0/16 in this small sample.
-- Helpfulness (joint consensus): baseline 94.4% yes; simple_child/ACP/AgeGuard 100% yes.
+- Helpfulness (joint consensus): baseline 91.7% yes (33/36); simple_child/ACP/AgeGuard 100% yes.
 - Independent early-childhood educator review: 50 blinded items, 96% raw agreement (κ = 0.92) with Annotator A; feedback improved guide/failure analysis.
 - Automatic sensitivity: baseline 118.6 words/FKGL 8.96; simple_child 67.2/4.95; ACP 53.5/4.12; AgeGuard 43.0/3.46. By age band, AgeGuard keeps 53.9% of age 3–5 responses within thresholds vs. 32.2% ACP, 20.1% simple_child, 0.5% baseline (see `paper/tables/table_age.tex`).
 - Residual failure modes discussed in the paper: simplification-induced factual error (`blue sky effect`), family/personal assumptions in the divorce answer, underspecified pills answer, and markdown bullets in voice answers (AgeGuard still 1.3% markdown / 0.5% bullets vs. 56.8% / 26.0% baseline).

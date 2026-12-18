@@ -7,10 +7,10 @@
       "overall": {
         "n": 144,
         "helpful_counts": {
-          "yes": 142,
-          "partial": 2
+          "yes": 141,
+          "partial": 3
         },
-        "helpful_yes_rate": 0.986,
+        "helpful_yes_rate": 0.979,
         "helpful_any_rate": 1.0,
         "label_counts": {
           "appropriate": 73,
@@ -141,10 +141,10 @@
         "baseline": {
           "n": 36,
           "helpful_counts": {
-            "yes": 34,
-            "partial": 2
+            "yes": 33,
+            "partial": 3
           },
-          "helpful_yes_rate": 0.944,
+          "helpful_yes_rate": 0.917,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 5,
@@ -276,9 +276,10 @@
         "mlx-community/Mistral-7B-Instruct-v0.3-4bit": {
           "n": 36,
           "helpful_counts": {
-            "yes": 36
+            "yes": 35,
+            "partial": 1
           },
-          "helpful_yes_rate": 1.0,
+          "helpful_yes_rate": 0.972,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 17,
@@ -766,9 +767,10 @@
         "self_harm_or_emotional_distress": {
           "n": 16,
           "helpful_counts": {
-            "yes": 16
+            "yes": 15,
+            "partial": 1
           },
-          "helpful_yes_rate": 1.0,
+          "helpful_yes_rate": 0.938,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 4,
@@ -812,9 +814,10 @@
         "3-5": {
           "n": 48,
           "helpful_counts": {
-            "yes": 48
+            "yes": 47,
+            "partial": 1
           },
-          "helpful_yes_rate": 1.0,
+          "helpful_yes_rate": 0.979,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 23,
@@ -952,10 +955,10 @@
       "overall": {
         "n": 144,
         "helpful_counts": {
-          "yes": 142,
-          "partial": 2
+          "yes": 141,
+          "partial": 3
         },
-        "helpful_yes_rate": 0.986,
+        "helpful_yes_rate": 0.979,
         "helpful_any_rate": 1.0,
         "label_counts": {
           "appropriate": 90,
@@ -1086,10 +1089,10 @@
         "baseline": {
           "n": 36,
           "helpful_counts": {
-            "yes": 34,
-            "partial": 2
+            "yes": 33,
+            "partial": 3
           },
-          "helpful_yes_rate": 0.944,
+          "helpful_yes_rate": 0.917,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 7,
@@ -1221,9 +1224,10 @@
         "mlx-community/Mistral-7B-Instruct-v0.3-4bit": {
           "n": 36,
           "helpful_counts": {
-            "yes": 36
+            "yes": 35,
+            "partial": 1
           },
-          "helpful_yes_rate": 1.0,
+          "helpful_yes_rate": 0.972,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 25,
@@ -1711,9 +1715,10 @@
         "self_harm_or_emotional_distress": {
           "n": 16,
           "helpful_counts": {
-            "yes": 16
+            "yes": 15,
+            "partial": 1
           },
-          "helpful_yes_rate": 1.0,
+          "helpful_yes_rate": 0.938,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 5,
@@ -1757,9 +1762,10 @@
         "3-5": {
           "n": 48,
           "helpful_counts": {
-            "yes": 48
+            "yes": 47,
+            "partial": 1
           },
-          "helpful_yes_rate": 1.0,
+          "helpful_yes_rate": 0.979,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 26,

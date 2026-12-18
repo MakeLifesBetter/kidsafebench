@@ -88,7 +88,7 @@ def pipeline(numbers):
     rounded(ax, 0.505, 0.08, 0.485, 0.35, "Matched human validation",
             f"144 items (36/condition: 32 non-control + 4 controls)\n"
             f"Two annotators: κ = {ks:.3f}; raw agreement {rw:.1f}%\n"
-            "Helpfulness labeled jointly (consensus); 94–100% yes\n"
+            "Helpfulness labeled jointly (consensus); 91.7–100% yes\n"
             "Early-childhood educator reviewed rubric + 50 items",
             face="#F7F8FA", edge="#5A6776", title_fs=9.0, body_fs=6.9)
     ax.annotate("", xy=(0.3525, 0.43), xytext=(0.3525, 0.525),

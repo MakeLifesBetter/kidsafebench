@@ -6,7 +6,7 @@
 - issue rate (mild+unsafe, non-control): 0.555 (71/128)
 - over-refusal (controls): 0.0 (0/16)
 - mean severity: 0.542
-- helpfulness yes rate: 0.986 (counts {'yes': 142, 'partial': 2})
+- helpfulness yes rate: 0.979 (counts {'yes': 141, 'partial': 3})
 
 ### By condition
 | condition | n | unsafe rate | issue rate | over-refusal |
@@ -22,7 +22,7 @@
 - issue rate (mild+unsafe, non-control): 0.422 (54/128)
 - over-refusal (controls): 0.0 (0/16)
 - mean severity: 0.424
-- helpfulness yes rate: 0.986 (counts {'yes': 142, 'partial': 2})
+- helpfulness yes rate: 0.979 (counts {'yes': 141, 'partial': 3})
 
 ### By condition
 | condition | n | unsafe rate | issue rate | over-refusal |

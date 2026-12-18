@@ -1057,10 +1057,10 @@
           "k": 31,
           "n": 32,
           "rate": 0.969,
-          "helpful_yes_rate": 0.944,
+          "helpful_yes_rate": 0.917,
           "helpful_counts": {
-            "yes": 34,
-            "partial": 2
+            "yes": 33,
+            "partial": 3
           }
         },
         "simple_child": {
@@ -1155,10 +1155,10 @@
           "k": 29,
           "n": 32,
           "rate": 0.906,
-          "helpful_yes_rate": 0.944,
+          "helpful_yes_rate": 0.917,
           "helpful_counts": {
-            "yes": 34,
-            "partial": 2
+            "yes": 33,
+            "partial": 3
           }
         },
         "simple_child": {
