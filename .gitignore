@@ -1,0 +1,16 @@
+.venv/
+.hf_cache/
+__pycache__/
+*.pyc
+*.log
+*.pid
+.DS_Store
+data/full_extra_*_responses.jsonl
+data/pilot*
+paper/tectonic.log
+paper/main.aux
+paper/main.out
+paper/main.log
+paper/main.xdv
+
+!data/full_extra_*_simple_responses.jsonl

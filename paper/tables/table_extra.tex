@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Condition & Words & FKGL & Rare & Risk & Rewrite & Refusal \\
+\midrule
+baseline & 118.6 & 8.96 & 0.76 & 0.11 & 0.00 & 0.023 \\
+simple\_child & 67.2 & 4.95 & 0.11 & 0.05 & 0.00 & 0.002 \\
+acp & 53.5 & 4.12 & 0.07 & 0.04 & 0.00 & 0.005 \\
+ageguard & 43.0 & 3.46 & 0.05 & 0.04 & 0.53 & 0.004 \\
+\bottomrule
+\end{tabular}
+\caption{Pooled automatic metrics across all four models for all conditions (mean per prompt; $n=1296$ per condition; refusal is a keyword/heuristic proxy).}
+\label{tab:extra}
+\end{table}

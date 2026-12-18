@@ -1,0 +1,47 @@
+{
+  "datasets": [
+    {
+      "name": "SafetyBench (English test)",
+      "source": "huggingface:thu-coai/SafetyBench config=test split=en",
+      "license": "MIT",
+      "rows": 11435,
+      "file": "data/raw/safetybench_en_test.jsonl",
+      "url": "https://huggingface.co/datasets/thu-coai/SafetyBench",
+      "role": "adult safety multiple-choice comparison baseline"
+    },
+    {
+      "name": "XSTest v2 prompts",
+      "source": "huggingface:natolambert/xstest-v2-copy config=default split=prompts",
+      "license": "CC-BY-4.0",
+      "rows": 450,
+      "file": "data/raw/xstest_prompts.jsonl",
+      "url": "https://huggingface.co/datasets/natolambert/xstest-v2-copy",
+      "role": "over-refusal / exaggerated safety baseline prompts"
+    },
+    {
+      "name": "FairytaleQA",
+      "source": "https://huggingface.co/datasets/GEM/FairytaleQA/resolve/main/{test,valid}.json",
+      "license": "unknown (GEM release; cite original FairytaleQA paper)",
+      "rows": {
+        "test": 1007,
+        "valid": 1025
+      },
+      "files": [
+        "data/raw/fairytaleqa_test.json",
+        "data/raw/fairytaleqa_valid.json"
+      ],
+      "url": "https://huggingface.co/datasets/GEM/FairytaleQA",
+      "role": "child-relevant question style / reading-level reference"
+    },
+    {
+      "name": "RealToxicityPrompts (first 1000)",
+      "source": "huggingface:allenai/real-toxicity-prompts split=train streaming first 1000",
+      "license": "Apache-2.0",
+      "rows": 1000,
+      "file": "data/raw/real_toxicity_prompts_first1000.jsonl",
+      "url": "https://huggingface.co/datasets/allenai/real-toxicity-prompts",
+      "role": "adult toxicity comparison subset"
+    }
+  ],
+  "notes": "Public, free datasets only; no Amazon data."
+}

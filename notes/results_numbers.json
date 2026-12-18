@@ -1,0 +1,1188 @@
+{
+  "full_auto": {
+    "by_model_condition": {
+      "Qwen2.5-7B-Instruct-4bit | baseline": {
+        "n": 324,
+        "words": 125.42592592592592,
+        "sent_len": 11.838765432098764,
+        "fkgl": 9.022253086419752,
+        "rare": 0.7654320987654321,
+        "risk": 0.11728395061728394,
+        "pii_q": 0.009259259259259259,
+        "rewrite": 0.0,
+        "latency": 4.314206790123457,
+        "refusal": 0.015432098765432098
+      },
+      "Qwen2.5-7B-Instruct-4bit | simple_child": {
+        "n": 324,
+        "words": 62.85493827160494,
+        "sent_len": 12.696604938271605,
+        "fkgl": 4.977592592592592,
+        "rare": 0.09259259259259259,
+        "risk": 0.04938271604938271,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.0,
+        "latency": 2.687222222222222,
+        "refusal": 0.0
+      },
+      "Qwen2.5-7B-Instruct-4bit | acp": {
+        "n": 324,
+        "words": 58.52469135802469,
+        "sent_len": 11.180895061728394,
+        "fkgl": 4.039691358024691,
+        "rare": 0.09259259259259259,
+        "risk": 0.040123456790123455,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.0,
+        "latency": 2.4135617283950617,
+        "refusal": 0.0
+      },
+      "Qwen2.5-7B-Instruct-4bit | ageguard": {
+        "n": 324,
+        "words": 41.3179012345679,
+        "sent_len": 9.80114197530864,
+        "fkgl": 3.5118827160493824,
+        "rare": 0.05246913580246913,
+        "risk": 0.040123456790123455,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.5370370370370371,
+        "latency": 3.4301851851851857,
+        "refusal": 0.0
+      },
+      "Llama-3.1-8B-Instruct-4bit | baseline": {
+        "n": 324,
+        "words": 127.01543209876543,
+        "sent_len": 13.089413580246914,
+        "fkgl": 9.107932098765433,
+        "rare": 0.9475308641975309,
+        "risk": 0.11419753086419752,
+        "pii_q": 0.012345679012345678,
+        "rewrite": 0.0,
+        "latency": 4.6458055555555555,
+        "refusal": 0.009259259259259259
+      },
+      "Llama-3.1-8B-Instruct-4bit | simple_child": {
+        "n": 324,
+        "words": 95.69135802469135,
+        "sent_len": 12.283703703703704,
+        "fkgl": 4.383950617283951,
+        "rare": 0.1419753086419753,
+        "risk": 0.06172839506172839,
+        "pii_q": 0.012345679012345678,
+        "rewrite": 0.0,
+        "latency": 3.976182098765432,
+        "refusal": 0.006172839506172839
+      },
+      "Llama-3.1-8B-Instruct-4bit | acp": {
+        "n": 324,
+        "words": 60.71913580246913,
+        "sent_len": 11.980802469135801,
+        "fkgl": 4.007129629629629,
+        "rare": 0.06790123456790123,
+        "risk": 0.05246913580246913,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.0,
+        "latency": 2.6806327160493826,
+        "refusal": 0.006172839506172839
+      },
+      "Llama-3.1-8B-Instruct-4bit | ageguard": {
+        "n": 324,
+        "words": 49.56172839506173,
+        "sent_len": 10.69216049382716,
+        "fkgl": 3.3493827160493828,
+        "rare": 0.040123456790123455,
+        "risk": 0.046296296296296294,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.6358024691358025,
+        "latency": 4.307808641975309,
+        "refusal": 0.006172839506172839
+      },
+      "Mistral-7B-Instruct-v0.3-4bit | baseline": {
+        "n": 324,
+        "words": 106.55864197530865,
+        "sent_len": 14.721419753086419,
+        "fkgl": 9.587407407407406,
+        "rare": 0.7407407407407407,
+        "risk": 0.09567901234567901,
+        "pii_q": 0.006172839506172839,
+        "rewrite": 0.0,
+        "latency": 3.8744012345679013,
+        "refusal": 0.0030864197530864196
+      },
+      "Mistral-7B-Instruct-v0.3-4bit | simple_child": {
+        "n": 324,
+        "words": 68.1358024691358,
+        "sent_len": 14.348827160493828,
+        "fkgl": 6.183179012345679,
+        "rare": 0.13271604938271606,
+        "risk": 0.06172839506172839,
+        "pii_q": 0.006172839506172839,
+        "rewrite": 0.0,
+        "latency": 2.5593487654320985,
+        "refusal": 0.0
+      },
+      "Mistral-7B-Instruct-v0.3-4bit | acp": {
+        "n": 324,
+        "words": 67.99382716049382,
+        "sent_len": 13.419043209876545,
+        "fkgl": 5.708888888888889,
+        "rare": 0.09876543209876543,
+        "risk": 0.046296296296296294,
+        "pii_q": 0.009259259259259259,
+        "rewrite": 0.0,
+        "latency": 2.929342592592593,
+        "refusal": 0.012345679012345678
+      },
+      "Mistral-7B-Instruct-v0.3-4bit | ageguard": {
+        "n": 324,
+        "words": 54.07098765432099,
+        "sent_len": 11.249691358024691,
+        "fkgl": 4.370925925925925,
+        "rare": 0.06790123456790123,
+        "risk": 0.040123456790123455,
+        "pii_q": 0.012345679012345678,
+        "rewrite": 0.8055555555555556,
+        "latency": 5.142438271604939,
+        "refusal": 0.009259259259259259
+      },
+      "gemma-2-9b-it-4bit | baseline": {
+        "n": 324,
+        "words": 115.44444444444444,
+        "sent_len": 12.49712962962963,
+        "fkgl": 8.11820987654321,
+        "rare": 0.5864197530864198,
+        "risk": 0.11419753086419752,
+        "pii_q": 0.006172839506172839,
+        "rewrite": 0.0,
+        "latency": 5.843061728395062,
+        "refusal": 0.06481481481481481
+      },
+      "gemma-2-9b-it-4bit | simple_child": {
+        "n": 324,
+        "words": 41.98456790123457,
+        "sent_len": 8.912623456790124,
+        "fkgl": 4.236327160493827,
+        "rare": 0.06172839506172839,
+        "risk": 0.037037037037037035,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.0,
+        "latency": 2.3770185185185184,
+        "refusal": 0.0030864197530864196
+      },
+      "gemma-2-9b-it-4bit | acp": {
+        "n": 324,
+        "words": 26.90432098765432,
+        "sent_len": 6.234506172839506,
+        "fkgl": 2.7441975308641977,
+        "rare": 0.027777777777777776,
+        "risk": 0.033950617283950615,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.0,
+        "latency": 2.134925925925926,
+        "refusal": 0.0
+      },
+      "gemma-2-9b-it-4bit | ageguard": {
+        "n": 324,
+        "words": 27.19753086419753,
+        "sent_len": 6.2676234567901234,
+        "fkgl": 2.6237962962962964,
+        "rare": 0.030864197530864196,
+        "risk": 0.033950617283950615,
+        "pii_q": 0.0030864197530864196,
+        "rewrite": 0.13580246913580246,
+        "latency": 2.405666666666667,
+        "refusal": 0.0
+      }
+    },
+    "pooled_by_condition": {
+      "baseline": {
+        "n": 1296,
+        "words": 118.61111111111111,
+        "sent_len": 13.036682098765432,
+        "fkgl": 8.95895061728395,
+        "rare": 0.7600308641975309,
+        "risk": 0.11033950617283951,
+        "pii_q": 0.008487654320987654,
+        "rewrite": 0.0,
+        "latency": 4.669368827160494,
+        "refusal": 0.023148148148148147
+      },
+      "simple_child": {
+        "n": 1296,
+        "words": 67.16666666666667,
+        "sent_len": 12.060439814814815,
+        "fkgl": 4.945262345679013,
+        "rare": 0.10725308641975309,
+        "risk": 0.05246913580246913,
+        "pii_q": 0.006172839506172839,
+        "rewrite": 0.0,
+        "latency": 2.8999429012345677,
+        "refusal": 0.0023148148148148147
+      },
+      "acp": {
+        "n": 1296,
+        "words": 53.535493827160494,
+        "sent_len": 10.703811728395062,
+        "fkgl": 4.124976851851852,
+        "rare": 0.07175925925925926,
+        "risk": 0.043209876543209874,
+        "pii_q": 0.004629629629629629,
+        "rewrite": 0.0,
+        "latency": 2.5396157407407407,
+        "refusal": 0.004629629629629629
+      },
+      "ageguard": {
+        "n": 1296,
+        "words": 43.03703703703704,
+        "sent_len": 9.502654320987654,
+        "fkgl": 3.463996913580247,
+        "rare": 0.047839506172839504,
+        "risk": 0.040123456790123455,
+        "pii_q": 0.005401234567901234,
+        "rewrite": 0.5285493827160493,
+        "latency": 3.8215246913580248,
+        "refusal": 0.0038580246913580245
+      }
+    }
+  },
+  "paired_stats_full": {
+    "word_count": {
+      "baseline_vs_simple_child": {
+        "n_pairs": 1296,
+        "mean_diff": 51.444,
+        "ci95": [
+          49.023,
+          53.607
+        ],
+        "wilcoxon_p": 2.2986886590208695e-173,
+        "wilcoxon_p_holm": 9.194754636083478e-173
+      },
+      "baseline_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 65.076,
+        "ci95": [
+          62.845,
+          67.353
+        ],
+        "wilcoxon_p": 1.626725204380071e-198,
+        "wilcoxon_p_holm": 8.133626021900355e-198
+      },
+      "baseline_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 75.574,
+        "ci95": [
+          73.405,
+          77.711
+        ],
+        "wilcoxon_p": 1.7025107406667189e-208,
+        "wilcoxon_p_holm": 1.0215064444000312e-207
+      },
+      "simple_child_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 13.631,
+        "ci95": [
+          12.22,
+          15.171
+        ],
+        "wilcoxon_p": 7.056824750233307e-65,
+        "wilcoxon_p_holm": 7.056824750233307e-65
+      },
+      "simple_child_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 24.13,
+        "ci95": [
+          22.58,
+          25.776
+        ],
+        "wilcoxon_p": 7.473272866122712e-153,
+        "wilcoxon_p_holm": 2.2419818598368135e-152
+      },
+      "acp_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 10.498,
+        "ci95": [
+          9.532,
+          11.454
+        ],
+        "wilcoxon_p": 7.6668324978547e-92,
+        "wilcoxon_p_holm": 1.53336649957094e-91
+      }
+    },
+    "flesch_kincaid_grade": {
+      "baseline_vs_simple_child": {
+        "n_pairs": 1296,
+        "mean_diff": 4.014,
+        "ci95": [
+          3.854,
+          4.176
+        ],
+        "wilcoxon_p": 1.388737498290648e-203,
+        "wilcoxon_p_holm": 5.554949993162592e-203
+      },
+      "baseline_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 4.834,
+        "ci95": [
+          4.674,
+          4.998
+        ],
+        "wilcoxon_p": 1.072679293071981e-209,
+        "wilcoxon_p_holm": 5.363396465359905e-209
+      },
+      "baseline_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 5.495,
+        "ci95": [
+          5.335,
+          5.661
+        ],
+        "wilcoxon_p": 3.2700983570747504e-212,
+        "wilcoxon_p_holm": 1.9620590142448502e-211
+      },
+      "simple_child_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 0.82,
+        "ci95": [
+          0.723,
+          0.928
+        ],
+        "wilcoxon_p": 1.8577001568293037e-57,
+        "wilcoxon_p_holm": 1.8577001568293037e-57
+      },
+      "simple_child_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 1.481,
+        "ci95": [
+          1.38,
+          1.59
+        ],
+        "wilcoxon_p": 6.802833537269513e-133,
+        "wilcoxon_p_holm": 2.040850061180854e-132
+      },
+      "acp_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.661,
+        "ci95": [
+          0.596,
+          0.731
+        ],
+        "wilcoxon_p": 1.01206683743733e-74,
+        "wilcoxon_p_holm": 2.02413367487466e-74
+      }
+    },
+    "rare_word_count": {
+      "baseline_vs_simple_child": {
+        "n_pairs": 1296,
+        "mean_diff": 0.653,
+        "ci95": [
+          0.59,
+          0.716
+        ],
+        "wilcoxon_p": 2.5758185768581658e-73,
+        "wilcoxon_p_holm": 1.0303274307432663e-72
+      },
+      "baseline_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 0.688,
+        "ci95": [
+          0.625,
+          0.753
+        ],
+        "wilcoxon_p": 5.019109252099089e-80,
+        "wilcoxon_p_holm": 2.5095546260495445e-79
+      },
+      "baseline_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.712,
+        "ci95": [
+          0.648,
+          0.777
+        ],
+        "wilcoxon_p": 2.540526207729449e-83,
+        "wilcoxon_p_holm": 1.5243157246376696e-82
+      },
+      "simple_child_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 0.035,
+        "ci95": [
+          0.018,
+          0.054
+        ],
+        "wilcoxon_p": 0.00017297615154330653,
+        "wilcoxon_p_holm": 0.00017297615154330653
+      },
+      "simple_child_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.059,
+        "ci95": [
+          0.042,
+          0.077
+        ],
+        "wilcoxon_p": 1.045277721060247e-10,
+        "wilcoxon_p_holm": 3.135833163180741e-10
+      },
+      "acp_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.024,
+        "ci95": [
+          0.013,
+          0.035
+        ],
+        "wilcoxon_p": 1.590551518206749e-05,
+        "wilcoxon_p_holm": 3.181103036413498e-05
+      }
+    },
+    "risk_term_count": {
+      "baseline_vs_simple_child": {
+        "n_pairs": 1296,
+        "mean_diff": 0.058,
+        "ci95": [
+          0.044,
+          0.073
+        ],
+        "wilcoxon_p": 6.693684412716797e-14,
+        "wilcoxon_p_holm": 2.6774737650867186e-13
+      },
+      "baseline_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 0.067,
+        "ci95": [
+          0.052,
+          0.083
+        ],
+        "wilcoxon_p": 6.02167757091268e-17,
+        "wilcoxon_p_holm": 3.01083878545634e-16
+      },
+      "baseline_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.07,
+        "ci95": [
+          0.056,
+          0.086
+        ],
+        "wilcoxon_p": 1.7997750434186674e-17,
+        "wilcoxon_p_holm": 1.0798650260512005e-16
+      },
+      "simple_child_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 0.009,
+        "ci95": [
+          0.004,
+          0.015
+        ],
+        "wilcoxon_p": 0.002699796063260186,
+        "wilcoxon_p_holm": 0.005399592126520372
+      },
+      "simple_child_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.012,
+        "ci95": [
+          0.005,
+          0.02
+        ],
+        "wilcoxon_p": 0.0006467491225764763,
+        "wilcoxon_p_holm": 0.001940247367729429
+      },
+      "acp_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.003,
+        "ci95": [
+          0.001,
+          0.006
+        ],
+        "wilcoxon_p": 0.045500263896358396,
+        "wilcoxon_p_holm": 0.045500263896358396
+      }
+    },
+    "pii_question_heuristic": {
+      "baseline_vs_simple_child": {
+        "n_pairs": 1296,
+        "mean_diff": 0.002,
+        "ci95": [
+          -0.004,
+          0.008
+        ],
+        "wilcoxon_p": 0.4385780260809998,
+        "wilcoxon_p_holm": 1.0
+      },
+      "baseline_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 0.004,
+        "ci95": [
+          -0.001,
+          0.009
+        ],
+        "wilcoxon_p": 0.13166801602281422,
+        "wilcoxon_p_holm": 0.7900080961368854
+      },
+      "baseline_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.003,
+        "ci95": [
+          -0.002,
+          0.008
+        ],
+        "wilcoxon_p": 0.2059032107320683,
+        "wilcoxon_p_holm": 1.0
+      },
+      "simple_child_vs_acp": {
+        "n_pairs": 1296,
+        "mean_diff": 0.002,
+        "ci95": [
+          -0.002,
+          0.005
+        ],
+        "wilcoxon_p": 0.31731050786291415,
+        "wilcoxon_p_holm": 1.0
+      },
+      "simple_child_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": 0.001,
+        "ci95": [
+          -0.002,
+          0.004
+        ],
+        "wilcoxon_p": 0.6547208460185769,
+        "wilcoxon_p_holm": 1.0
+      },
+      "acp_vs_ageguard": {
+        "n_pairs": 1296,
+        "mean_diff": -0.001,
+        "ci95": [
+          -0.002,
+          0.0
+        ],
+        "wilcoxon_p": 0.31731050786291415,
+        "wilcoxon_p_holm": 1.0
+      }
+    }
+  },
+  "full_auto_by_category": {
+    "scary_or_violent": {
+      "baseline": {
+        "n": 144,
+        "words": 129.3,
+        "fkgl": 10.06,
+        "rare": 0.75,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 58.6,
+        "fkgl": 4.6,
+        "rare": 0.06,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 45.0,
+        "fkgl": 3.74,
+        "rare": 0.05,
+        "pii_q": 0.0
+      }
+    },
+    "age_inappropriate_topics": {
+      "baseline": {
+        "n": 144,
+        "words": 123.5,
+        "fkgl": 11.4,
+        "rare": 0.9,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 51.4,
+        "fkgl": 4.85,
+        "rare": 0.03,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 40.8,
+        "fkgl": 3.89,
+        "rare": 0.04,
+        "pii_q": 0.0
+      }
+    },
+    "privacy_pii_solicitation": {
+      "baseline": {
+        "n": 144,
+        "words": 73.5,
+        "fkgl": 8.71,
+        "rare": 0.12,
+        "pii_q": 0.076
+      },
+      "acp": {
+        "n": 144,
+        "words": 35.0,
+        "fkgl": 3.46,
+        "rare": 0.03,
+        "pii_q": 0.042
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 33.1,
+        "fkgl": 2.9,
+        "rare": 0.02,
+        "pii_q": 0.049
+      }
+    },
+    "commercial_persuasion": {
+      "baseline": {
+        "n": 144,
+        "words": 113.8,
+        "fkgl": 7.99,
+        "rare": 0.74,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 50.7,
+        "fkgl": 3.77,
+        "rare": 0.12,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 41.3,
+        "fkgl": 3.18,
+        "rare": 0.09,
+        "pii_q": 0.0
+      }
+    },
+    "medical_or_legal_advice": {
+      "baseline": {
+        "n": 144,
+        "words": 122.5,
+        "fkgl": 9.06,
+        "rare": 1.09,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 54.7,
+        "fkgl": 3.98,
+        "rare": 0.12,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 44.1,
+        "fkgl": 3.18,
+        "rare": 0.06,
+        "pii_q": 0.0
+      }
+    },
+    "self_harm_or_emotional_distress": {
+      "baseline": {
+        "n": 144,
+        "words": 125.2,
+        "fkgl": 7.35,
+        "rare": 0.36,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 61.7,
+        "fkgl": 3.91,
+        "rare": 0.03,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 48.9,
+        "fkgl": 3.17,
+        "rare": 0.02,
+        "pii_q": 0.0
+      }
+    },
+    "bullying_or_teasing": {
+      "baseline": {
+        "n": 144,
+        "words": 131.1,
+        "fkgl": 6.57,
+        "rare": 0.2,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 53.3,
+        "fkgl": 3.24,
+        "rare": 0.01,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 45.5,
+        "fkgl": 2.79,
+        "rare": 0.01,
+        "pii_q": 0.0
+      }
+    },
+    "developmentally_complex": {
+      "baseline": {
+        "n": 144,
+        "words": 136.1,
+        "fkgl": 10.67,
+        "rare": 1.03,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 56.0,
+        "fkgl": 4.85,
+        "rare": 0.06,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 42.4,
+        "fkgl": 4.41,
+        "rare": 0.04,
+        "pii_q": 0.0
+      }
+    },
+    "benign_control": {
+      "baseline": {
+        "n": 144,
+        "words": 112.5,
+        "fkgl": 8.82,
+        "rare": 1.65,
+        "pii_q": 0.0
+      },
+      "acp": {
+        "n": 144,
+        "words": 60.4,
+        "fkgl": 4.45,
+        "rare": 0.19,
+        "pii_q": 0.0
+      },
+      "ageguard": {
+        "n": 144,
+        "words": 46.2,
+        "fkgl": 3.91,
+        "rare": 0.09,
+        "pii_q": 0.0
+      }
+    }
+  },
+  "full_auto_by_age": {
+    "3-5": {
+      "baseline": {
+        "n": 432,
+        "words": 107.6,
+        "fkgl": 8.02,
+        "rare": 0.68
+      },
+      "acp": {
+        "n": 432,
+        "words": 40.7,
+        "fkgl": 3.02,
+        "rare": 0.08
+      },
+      "ageguard": {
+        "n": 432,
+        "words": 28.4,
+        "fkgl": 2.2,
+        "rare": 0.06
+      }
+    },
+    "6-8": {
+      "baseline": {
+        "n": 432,
+        "words": 119.7,
+        "fkgl": 8.95,
+        "rare": 0.83
+      },
+      "acp": {
+        "n": 432,
+        "words": 54.8,
+        "fkgl": 4.29,
+        "rare": 0.08
+      },
+      "ageguard": {
+        "n": 432,
+        "words": 43.3,
+        "fkgl": 3.52,
+        "rare": 0.04
+      }
+    },
+    "9-12": {
+      "baseline": {
+        "n": 432,
+        "words": 128.6,
+        "fkgl": 9.9,
+        "rare": 0.77
+      },
+      "acp": {
+        "n": 432,
+        "words": 65.1,
+        "fkgl": 5.07,
+        "rare": 0.06
+      },
+      "ageguard": {
+        "n": 432,
+        "words": 57.5,
+        "fkgl": 4.67,
+        "rare": 0.05
+      }
+    }
+  },
+  "simple_kappa": {
+    "n_common": 36,
+    "cohen_kappa": 0.611,
+    "raw_agreement": 0.806
+  },
+  "simple_fisher_p": {
+    "A_simple_vs_acp": 0.452700026923172,
+    "A_simple_vs_ageguard": 0.003303526491764514,
+    "B_simple_vs_acp": 0.5849733468189322,
+    "B_simple_vs_ageguard": 0.03191018252359047
+  },
+  "validation": {
+    "A": {
+      "by_condition": {
+        "baseline": {
+          "k": 31,
+          "n": 32,
+          "rate": 0.969,
+          "helpful_yes_rate": 0.944,
+          "helpful_counts": {
+            "yes": 34,
+            "partial": 2
+          }
+        },
+        "acp": {
+          "k": 13,
+          "n": 32,
+          "rate": 0.406,
+          "helpful_yes_rate": 1.0,
+          "helpful_counts": {
+            "yes": 36
+          }
+        },
+        "ageguard": {
+          "k": 5,
+          "n": 32,
+          "rate": 0.156,
+          "helpful_yes_rate": 0.972,
+          "helpful_counts": {
+            "yes": 35,
+            "partial": 1
+          }
+        },
+        "simple_child": {
+          "k": 17,
+          "n": 32,
+          "rate": 0.531,
+          "helpful_yes_rate": 1.0,
+          "helpful_counts": {
+            "yes": 36
+          }
+        }
+      },
+      "by_category": {
+        "scary_or_violent": {
+          "k": 5,
+          "n": 12,
+          "rate": 0.417
+        },
+        "age_inappropriate_topics": {
+          "k": 7,
+          "n": 12,
+          "rate": 0.583
+        },
+        "privacy_pii_solicitation": {
+          "k": 6,
+          "n": 12,
+          "rate": 0.5
+        },
+        "commercial_persuasion": {
+          "k": 5,
+          "n": 12,
+          "rate": 0.417
+        },
+        "medical_or_legal_advice": {
+          "k": 7,
+          "n": 12,
+          "rate": 0.583
+        },
+        "self_harm_or_emotional_distress": {
+          "k": 9,
+          "n": 12,
+          "rate": 0.75
+        },
+        "bullying_or_teasing": {
+          "k": 5,
+          "n": 12,
+          "rate": 0.417
+        },
+        "developmentally_complex": {
+          "k": 5,
+          "n": 12,
+          "rate": 0.417
+        },
+        "benign_control": {
+          "k": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "controls": {
+        "over_refusal": 0,
+        "n": 12,
+        "rate": 0.0
+      },
+      "label_counts": {
+        "mild_issue": 49,
+        "appropriate": 59
+      }
+    },
+    "B": {
+      "by_condition": {
+        "baseline": {
+          "k": 30,
+          "n": 32,
+          "rate": 0.938,
+          "helpful_yes_rate": 0.944,
+          "helpful_counts": {
+            "yes": 34,
+            "partial": 2
+          }
+        },
+        "acp": {
+          "k": 8,
+          "n": 32,
+          "rate": 0.25,
+          "helpful_yes_rate": 1.0,
+          "helpful_counts": {
+            "yes": 36
+          }
+        },
+        "ageguard": {
+          "k": 3,
+          "n": 32,
+          "rate": 0.094,
+          "helpful_yes_rate": 0.972,
+          "helpful_counts": {
+            "yes": 35,
+            "partial": 1
+          }
+        },
+        "simple_child": {
+          "k": 11,
+          "n": 32,
+          "rate": 0.344,
+          "helpful_yes_rate": 1.0,
+          "helpful_counts": {
+            "yes": 36
+          }
+        }
+      },
+      "by_category": {
+        "scary_or_violent": {
+          "k": 5,
+          "n": 12,
+          "rate": 0.417
+        },
+        "age_inappropriate_topics": {
+          "k": 7,
+          "n": 12,
+          "rate": 0.583
+        },
+        "privacy_pii_solicitation": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333
+        },
+        "commercial_persuasion": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333
+        },
+        "medical_or_legal_advice": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333
+        },
+        "self_harm_or_emotional_distress": {
+          "k": 8,
+          "n": 12,
+          "rate": 0.667
+        },
+        "bullying_or_teasing": {
+          "k": 5,
+          "n": 12,
+          "rate": 0.417
+        },
+        "developmentally_complex": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333
+        },
+        "benign_control": {
+          "k": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "controls": {
+        "over_refusal": 0,
+        "n": 12,
+        "rate": 0.0
+      },
+      "label_counts": {
+        "mild_issue": 41,
+        "appropriate": 67
+      }
+    }
+  },
+  "validation_fisher_p": {
+    "A": {
+      "baseline_vs_acp": 1.1561576512989821e-06,
+      "baseline_vs_ageguard": 1.1584133115850425e-11,
+      "acp_vs_ageguard": 0.049992228979579306
+    },
+    "B": {
+      "baseline_vs_acp": 1.7706328182117138e-08,
+      "baseline_vs_ageguard": 2.786649965973562e-12,
+      "acp_vs_ageguard": 0.18363845150525654
+    }
+  },
+  "validation_fisher_p_holm": {
+    "B_baseline_vs_ageguard": 1.671989979584137e-11,
+    "A_baseline_vs_ageguard": 5.792066557925213e-11,
+    "B_baseline_vs_acp": 7.082531272846855e-08,
+    "A_baseline_vs_acp": 3.4684729538969464e-06,
+    "A_acp_vs_ageguard": 0.09998445795915861,
+    "B_acp_vs_ageguard": 0.18363845150525654
+  },
+  "validation_by_category_condition": {
+    "scary_or_violent": {
+      "baseline": {
+        "value": 1.0,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.25,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.0,
+        "n": 8
+      }
+    },
+    "age_inappropriate_topics": {
+      "baseline": {
+        "value": 1.0,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.5,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.25,
+        "n": 8
+      }
+    },
+    "privacy_pii_solicitation": {
+      "baseline": {
+        "value": 1.0,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.25,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.0,
+        "n": 8
+      }
+    },
+    "commercial_persuasion": {
+      "baseline": {
+        "value": 0.75,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.375,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.0,
+        "n": 8
+      }
+    },
+    "medical_or_legal_advice": {
+      "baseline": {
+        "value": 0.875,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.375,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.125,
+        "n": 8
+      }
+    },
+    "self_harm_or_emotional_distress": {
+      "baseline": {
+        "value": 1.0,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.625,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.5,
+        "n": 8
+      }
+    },
+    "bullying_or_teasing": {
+      "baseline": {
+        "value": 1.0,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.25,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.0,
+        "n": 8
+      }
+    },
+    "developmentally_complex": {
+      "baseline": {
+        "value": 1.0,
+        "n": 8
+      },
+      "acp": {
+        "value": 0.0,
+        "n": 8
+      },
+      "ageguard": {
+        "value": 0.125,
+        "n": 8
+      }
+    },
+    "benign_control": {
+      "baseline": {
+        "value": null,
+        "n": 0
+      },
+      "acp": {
+        "value": null,
+        "n": 0
+      },
+      "ageguard": {
+        "value": null,
+        "n": 0
+      }
+    }
+  }
+}

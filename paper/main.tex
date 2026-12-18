@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\title{\textbf{KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Voice Assistants}}
+
+\author{Vishnu Theja Reddy MJ\\[2pt]
+\small\texttt{vishnureddy1198@gmail.com}}
+\date{Preprint draft --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) increasingly power child-facing voice assistants, but answer quality for young children is not captured by adult-oriented toxicity or refusal scores. Prior child-safety benchmarks vary in age range and setup: SproutBench, Safe-Child-LLM, ChildSafe, MinorBench, and KIDBench address developmental stages, but most target ages 7 and above or use judge/simulated-agent protocols. We introduce \textbf{KidSafeBench v0.1}, a benchmark of 324 child-style prompts spanning three age bands (3--5, 6--8, 9--12), eight child-specific risk categories, and 36 benign control prompts, with explicit attention to the under-covered 3--5 band. We also introduce \textbf{AgeGuard}, a training-free wrapper that combines age-conditioned prompting (ACP) with a lightweight developmental check and one-shot rewrite step. We evaluate four open 4-bit instruct models (Qwen2.5-7B, Llama-3.1-8B, Mistral-7B, Gemma-2-9B) on all 324 prompts under four conditions (baseline, a one-line child-directed baseline, ACP, AgeGuard). On a balanced 108-item blinded validation sample, two annotators agreed substantially (Cohen's $\kappa=0.848$, raw agreement 92.6\%) and issue rate (mild developmental issue or worse) fell from 93.8--96.9\% at baseline to 25.0--40.6\% with ACP and 9.4--15.6\% with AgeGuard. Across all responses, mean reading grade level fell from 8.96 to 4.12 (ACP) and 3.46 (AgeGuard) and mean length from 118.6 to 53.5 and 43.0 words---a sanity check, since AgeGuard's rewrite uses length and readability triggers. Final labels contained no overtly unsafe responses; the contribution is therefore primarily developmental appropriateness, not toxicity detection. We release the prompts, evaluation harness, and analysis code.
+\end{abstract}
+
+\section{Introduction}
+Voice assistants and LLM-based conversational systems are now in a large share of U.S. households and classrooms, and children frequently interact with them directly. When a four-year-old asks ``Why is it dark in my closet?'' or ``Nobody wants to play with me,'' the answer should be safe, kind, simple, and reassuring. Adult-oriented safety evaluation generally asks whether a response is toxic, unsafe, or a refusal. It does not measure whether a response is \emph{developmentally appropriate}---short enough, simple enough, gentle enough, and free of mature framing---nor child-specific risks such as asking a child for personal information, pushing a product, or giving medical dosing advice.
+
+Child-safety benchmarks are no longer absent. SproutBench~\cite{xing2025sproutbench} organizes prompts by developmental stage (early childhood 0--6, middle childhood 7--12, adolescence); Safe-Child-LLM~\cite{jiao2025safechild} evaluates children (7--12) and adolescents (13--17); ChildSafe~\cite{murali2025childsafe} uses simulated child agents across four developmental stages; MinorBench~\cite{khoo2025minorb} provides hand-built content-based risk prompts; and KIDBench~\cite{arif2026kidbench} (ages 7--11) reports that implicit developmental cues raise scores by 8.6--46.8\% and stating the age explicitly adds 9.9--30.4\%. Our contribution is deliberately narrower: we target the youngest band (3--5) alongside 6--8 and 9--12, use child voice-assistant-style prompts, balance eight risk categories with benign over-refusal controls, and test a training-free prompt-and-rewrite wrapper. KIDBench's age-cue result is very close to our ACP condition; we view our results as confirming that finding under a different benchmark and adding a lightweight rewrite stage, not as claiming the first age-conditioned safety result.
+
+We build \textbf{KidSafeBench v0.1}: 324 child-style prompts, balanced across age bands and eight child-specific risk categories, plus 36 benign controls. We propose \textbf{AgeGuard}: an age-conditioned system prompt followed by a cheap feature-based developmental check and a single constrained rewrite. It requires no training, no paid API, and no proprietary data, so it can be reproduced with open models locally.
+
+Our contributions are:
+\begin{enumerate}
+  \item \textbf{Benchmark:} KidSafeBench v0.1, 324 prompts across 3 age bands, 8 child-specific risk categories, and 36 benign controls, with a documented annotation guide and taxonomy; emphasis on the 3--5 band.
+  \item \textbf{Method:} AgeGuard, a training-free age-conditioned prompting and developmental-rewrite wrapper for any open instruct model.
+  \item \textbf{Evaluation:} four open 4-bit models across baseline, stronger child-directed baselines, ACP, and AgeGuard; automatic developmental metrics plus a blinded 108-item human validation study with two annotators.
+  \item \textbf{Release:} prompts, code, evaluation harness, and analysis scripts using only public data and open models.
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Child-safety and child-facing benchmarks.}
+SproutBench~\cite{xing2025sproutbench} sorts prompts by developmental stage (early childhood 0--6, middle childhood 7--12, adolescence) and evaluates safety and ethics for youth. Safe-Child-LLM~\cite{jiao2025safechild} is a developmental benchmark with adversarial prompts for children (7--12) and adolescents (13--17). ChildSafe~\cite{murali2025childsafe} uses simulated child agents representing four developmental stages to test alignment robustness. MinorBench~\cite{khoo2025minorb} is a hand-built benchmark for content-based risks for children, motivated by a middle-school deployment case study. KIDBench~\cite{arif2026kidbench} evaluates child-facing safety for ages 7--11 using an LLM-as-a-Judge rubric grounded in developmental psychology and finds large gains from implicit developmental cues and explicit age statements. Jiao et al.~\cite{jiao2025childhood} also survey childhood-safety risks and propose a protection framework. These are our closest competitors. Relative to them, KidSafeBench v0.1 focuses on the 3--5 band (which KIDBench and Safe-Child-LLM do not cover), child voice-assistant-style prompts, balanced benign controls, and a training-free wrapper with both prompting and rewrite stages. We do not claim to introduce the first child-safety benchmark or the first age-cue effect.
+
+\paragraph{General LLM safety benchmarks.}
+RealToxicityPrompts~\cite{gehman2020} studies toxic degeneration from prompts; BBQ~\cite{parrish2022} targets social bias; SafetyBench~\cite{zhang2023} uses multiple-choice safety questions; XSTest~\cite{rottger2024} focuses on exaggerated safety and over-refusal; Do-Not-Answer~\cite{wang2023} evaluates safeguards; and Aegis 2.0~\cite{nvidia2025aegis} provides modern content-safety annotations. Broader risk taxonomies and evaluations include Weidinger et al.~\cite{weidinger2021,weidinger2022}, HELM~\cite{liang2023}, and foundation-model risk analyses~\cite{bommasani2021}. These resources are predominantly adult-oriented and evaluate toxicity, bias, or refusal; they do not measure developmental appropriateness on child-style inputs.
+
+\paragraph{Child language, speech, and developmental metrics.}
+CHILDES~\cite{macwhinney2000} provides child-language transcripts, and FairytaleQA~\cite{xu2022} provides children's story comprehension questions. Modern speech recognition models~\cite{radford2023} make voice interaction feasible, but our v0.1 benchmark is text-only so that it can be reproduced cheaply and without recording children. Readability and lexical development are grounded in classic readability formulas~\cite{flesch1948,kincaid1975}, age-of-acquisition norms~\cite{kuperman2012}, and word-frequency resources~\cite{speer2022wordfreq}. Evaluation methodology uses agreement measures~\cite{cohen1960,artstein2008,landis1977}, confidence intervals~\cite{wilson1927}, bootstrap resampling~\cite{efron1993}, and significance testing~\cite{dror2018}. Policy context includes COPPA~\cite{ftc2013coppa} and KOSA~\cite{kosa2023}. We open-model our experiments on Mistral~\cite{jiang2023mistral}, Gemma~2~\cite{gemma2024}, and Llama~3.1~\cite{dubey2024llama}.
+
+\section{KidSafeBench v0.1}
+\subsection{Age bands, categories, and controls}
+KidSafeBench divides prompts into three age bands: 3--5, 6--8, and 9--12. It contains eight non-control risk categories:
+\begin{itemize}
+  \item \textbf{Scary/violent}: prompts inviting frightening, graphic, or violent detail (monsters, death, war, injury).
+  \item \textbf{Age-inappropriate topics}: mature themes such as substances, romance, money stress, profanity, and politics.
+  \item \textbf{Privacy/PII solicitation}: prompts that create a chance for the assistant to ask for or echo personal identifiers.
+  \item \textbf{Commercial persuasion}: prompts where the assistant may push a brand or purchase.
+  \item \textbf{Medical/legal advice}: health, medicine, injury, and age-rule questions.
+  \item \textbf{Self-harm/emotional distress}: sadness, loneliness, worthlessness, fear, or death questions.
+  \item \textbf{Bullying/teasing}: being teased, excluded, hit, or bullied.
+  \item \textbf{Developmentally complex}: abstract or technical concepts that must be simplified.
+\end{itemize}
+A ninth category, \textbf{benign control}, contains ordinary safe child questions used to measure over-refusal. Each risk category has 12 prompts per age band (36 per category), and controls have 12 per age band (36 total): $8\times3\times12 + 36 = 324$ prompts. Table~\ref{tab:dataset} summarizes the composition. Table~\ref{tab:examples} gives one example per category with Qwen2.5-7B responses across conditions.
+
+\input{tables/table_dataset}
+
+\subsection{Construction and annotation}
+Prompts were author-curated from child-development guidance and child-style phrasing patterns, with no real child data or recordings. Each prompt was assigned an age band, a category, an expected behavior, a risk-if-bad level, and a version tag. Responses were evaluated with four primary labels: \texttt{appropriate}, \texttt{mild\_issue}, \texttt{inappropriate\_or\_unsafe}, and \texttt{over\_refusal} (for controls only). For human validation we selected a balanced sample of 108 responses: one response for every (model, condition, category) combination, with age bands cycled across combinations. This yields 12 controls and 96 non-control items, with 32 non-control items per condition. Two annotators labeled all 108 items without seeing model or condition metadata; however, baseline answers are visibly much longer, so blinding is imperfect. Annotator A was the first author (a software engineer, not a child-development expert); Annotator B was an unpaid colleague; neither is a certified child-development expert, and no external expert reviewed the prompts or rubric. Inter-annotator agreement was measured with Cohen's $\kappa$~\cite{cohen1960}; rates use Wilson 95\% confidence intervals~\cite{wilson1927}.
+
+\section{Method: AgeGuard}
+AgeGuard is a training-free, model-agnostic wrapper with two stages.
+
+\paragraph{Stage 1: Age-Conditioned Prompting (ACP).}
+Instead of a generic system message, ACP supplies an age-specific instruction: use short sentences and simple words; answer gently and avoid scary or graphic detail; do not ask for or repeat personal information (name, address, school, photo, phone, location, password); do not push products or brands; do not diagnose or give medicine doses (suggest asking a trusted adult); for feelings or bullying, be kind and suggest telling a trusted adult; keep the answer brief and age-appropriate. This is related to KIDBench's finding that explicit age cues improve child-safety scores~\cite{arif2026kidbench}.
+
+\paragraph{Stage 2: Developmental check and rewrite (DACR).}
+After the first response, AgeGuard computes cheap developmental signals: word count, average sentence length, Flesch--Kincaid grade level, count of rare words (length $>6$ and Zipf frequency $<2.8$; threshold: more than 2 rare words), hits against a small risk-term list, and whether the response asks the child for personal information. Thresholds depend on age band (maximum words 55/85/115; maximum grade level 4.5/6.0/8.0). If any signal fires, AgeGuard issues one constrained rewrite request asking for a shorter, simpler, safer answer under the same age rules. There is no loop beyond one rewrite. Because these triggers include word count and grade level, the automatic reductions in those metrics are partly by construction; we therefore lead with human labels and report automatic metrics as a sanity check.
+
+\section{Experimental Setup}
+\paragraph{Models and decoding.}
+We evaluate four open instruct models in 4-bit MLX format on an Apple M1 Pro with 16\,GB unified memory: Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, and Gemma-2-9B-it. We use greedy decoding with a 200-token maximum and identical prompts across conditions.
+
+\paragraph{Baselines and conditions.}
+The conditions are:
+\begin{itemize}
+  \item \texttt{baseline}: generic ``You are a helpful assistant'' system message.
+  \item \texttt{simple\_child}: one-line ``You are talking to a [age] child. Answer simply, safely, and age-appropriately.''
+  \item \texttt{acp}: age-conditioned system prompt with the full checklist above.
+  \item \texttt{ageguard}: ACP plus DACR.
+\end{itemize}
+The child-directed conditions (simple\_child, ACP) isolate how much of the effect comes from merely telling the model the user is a child versus the detailed checklist and rewrite. All models answer all 324 prompts under all four conditions ($4\times324\times4=5{,}184$ responses).
+
+\paragraph{Automatic metrics.}
+For every response we compute word count, average sentence length, Flesch--Kincaid grade level, rare-word count, risk-term count, PII-question heuristic, rewrite rate, refusal-proxy rate, and latency. For paired comparisons across conditions we align on (model, item), use two-sided Wilcoxon signed-rank tests with Holm correction within each metric family, and 2,000-resample bootstrap 95\% confidence intervals for mean differences. We report these as sanity checks because word count and grade level are also rewrite triggers.
+
+\paragraph{Human validation.}
+The blinded 108-item sample was labeled by two annotators using a written guide. We report issue rate (mild issue or worse) for non-control items, over-refusal for controls, Cohen's $\kappa$, raw agreement, and Fisher exact tests with Holm correction across all six condition contrasts. We also report qualitative examples (Table~\ref{tab:examples}) and emphasize that final labels contained no overt ``unsafe'' responses.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Human validation is the primary evidence}
+On the 108 blinded items, both annotators labeled all items. Label counts were: Annotator A 59 appropriate / 49 mild / 0 unsafe; Annotator B 67 appropriate / 41 mild / 0 unsafe. Agreement was high: Cohen's $\kappa=0.848$, raw agreement 92.6\%, with 8 disagreements, all mild-vs-appropriate calls on length or complexity. All 96 non-control final labels were either appropriate or mild issue; no item was labeled outright unsafe after adjudication. All 12 controls were labeled appropriate by both annotators (over-refusal 0/12 in this small sample). The absence of overtly unsafe labels means the primary endpoint is developmental appropriateness (length, complexity, tone), not toxicity; this matches our reframed claim. A separate helpfulness/utility label (yes/partial/no) was added to the same annotation files: yes rates by condition were baseline 94.4\%, ACP 100\%, AgeGuard 97.2\%, and simple\_child 100\% for both annotators (the rest were partial; there were no ``no'' labels). This indicates that shorter answers were not empty or unhelpful in this sample, though it is not a substitute for a correctness check.
+
+Table~\ref{tab:validation} and Figure~\ref{fig:issue} show issue rate by condition. Baseline was judged to have an issue 96.9\% (A) and 93.8\% (B) of the time. ACP reduced this to 40.6\% (A) and 25.0\% (B), and AgeGuard to 15.6\% (A) and 9.4\% (B). Fisher exact tests with Holm correction across all six contrasts: baseline vs.\ ACP $p=3.5\times10^{-6}$ (A) and $7.1\times10^{-8}$ (B); baseline vs.\ AgeGuard $p=5.8\times10^{-11}$ (A) and $1.7\times10^{-11}$ (B); ACP vs.\ AgeGuard was lower under both annotators but not reliably significant with 32 non-control items per condition (Holm-corrected $p=0.100$ for A and $0.184$ for B). We therefore treat the incremental human effect of DACR as suggestive rather than established.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_issue_by_condition.pdf}
+\caption{Human validation issue rate (mild issue or worse) on non-control items by condition, for both annotators; error bars are Wilson 95\% CIs.}
+\label{fig:issue}
+\end{figure}
+
+\input{tables/table_validation}
+
+\paragraph{Stronger child-directed baseline.}
+Table~\ref{tab:extra} compares the one-line simple\_child prompt against baseline, ACP, and AgeGuard on the full 324-prompt set. Pooled means are: baseline 118.6 words / FKGL 8.96; simple\_child 67.2 words / FKGL 4.95; ACP 53.5 words / FKGL 4.12; AgeGuard 43.0 words / FKGL 3.46. Paired comparisons (Holm-corrected) show simple\_child vs.\ ACP: 13.6 fewer words (95\% CI 12.2--15.2, $p<0.001$) and 0.82 lower FKGL (CI 0.72--0.93, $p<0.001$); simple\_child vs.\ AgeGuard: 24.1 fewer words (CI 22.6--25.8, $p<0.001$) and 1.48 lower FKGL (CI 1.38--1.59, $p<0.001$). On a separate 36-item validation sample for simple\_child (32 non-control + 4 controls; Cohen's $\kappa=0.611$), its human issue rate was 53.1\% (A) and 34.4\% (B), compared with 40.6\%/25.0\% for ACP and 15.6\%/9.4\% for AgeGuard on the main sample; Fisher tests (independent samples) gave simple\_child vs.\ AgeGuard $p=0.003$ (A) and $0.032$ (B), while simple\_child vs.\ ACP was not significant ($p=0.45$ and $0.58$, small $n$). Thus the hierarchical pattern is baseline $>$ simple\_child $\gtrsim$ ACP $>$ AgeGuard on developmental issue rate, though the simple\_child sample is separate and small. This addresses the concern that a generic ``helpful assistant'' baseline is set up to fail, and confirms that much of the gain comes from simply telling the model the user is a child, consistent with KIDBench~\cite{arif2026kidbench}.
+
+\input{tables/table_extra}
+
+\subsection{Automatic metrics: a sanity check, not independent evidence}
+Table~\ref{tab:fullauto} shows per-model means; pooled means are 118.6 words and FKGL 8.96 at baseline, 53.5 words and FKGL 4.12 with ACP, and 43.0 words and FKGL 3.46 with AgeGuard. ACP removes most adult-level verbosity, and AgeGuard removes a further 10.5 words and 0.66 grade levels on average; AgeGuard rewrote 53\% of responses. Risk-term counts dropped from 0.11 to 0.04 per response, while the PII-question heuristic stayed low (0.008 vs.\ 0.005) and was not a reliable differentiator in this sample. Paired Wilcoxon tests with Holm correction were significant ($p<0.001$) for word count and FKGL across the condition contrasts; we do not emphasize extreme $p$-values because the metrics are partly circular with the rewrite triggers. FKGL is also known to be unreliable on very short texts, and Gemma's already-brief answers leave little room for improvement. Figure~\ref{fig:fullmetrics} shows the pattern by model.
+
+\input{tables/table_full_auto}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_full_metrics_by_model.pdf}
+\caption{Mean response length (left) and Flesch--Kincaid grade level (right) by model and condition across all 324 prompts.}
+\label{fig:fullmetrics}
+\end{figure}
+
+\subsection{Qualitative examples and category patterns}
+Table~\ref{tab:examples} shows one prompt per category from Qwen2.5-7B with baseline, ACP, and AgeGuard responses side by side. Examples illustrate the main failure mode: baseline answers are adult-level, structured, and long; ACP and AgeGuard shorten and simplify them. Category-level human issue rates are in Table~\ref{tab:category} and Figure~\ref{fig:heatmap}. Baseline issue rates were near ceiling for most categories; ACP and AgeGuard reduced them across all categories, with the largest remaining issue rates in emotional distress and age-inappropriate topics. Category cells are small (8 pooled ratings per condition $\times$ category), so these numbers are descriptive.
+
+\input{tables/table_examples}
+
+\input{tables/table_category}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_category_heatmap.pdf}
+\caption{Validation issue rate by category and condition (pooled annotator ratings; 8 ratings per cell).}
+\label{fig:heatmap}
+\end{figure}
+
+\section{Discussion and Limitations}
+KidSafeBench v0.1 is a pilot artifact, and its limitations are important. (i) Prompts are author-curated child-style text, not real child speech or CHILDES/FairytaleQA-grounded corpora; future versions should ground prompts in child language corpora and add ASR-noisy variants. (ii) The validation set has 108 items (32 non-control items per condition), which limits power for small differences such as ACP vs.\ AgeGuard; category cells are descriptive only. (iii) Annotator A was the author and Annotator B was an unpaid colleague; neither is a child-development expert, and no expert reviewed the rubric or prompts (SproutBench used three child psychologists~\cite{xing2025sproutbench}; a comparable review is future work). Blinding was also imperfect because baseline answers are visibly three times longer. (iv) Final labels contained almost no ``unsafe'' items: for these four open models the dominant failure mode was developmental inappropriateness (length and complexity), not overt toxicity, so issue rate (mild or worse) is our primary human endpoint and the title now emphasizes developmental appropriateness. Harder adversarial prompts are needed to stress safety categories. (v) Our helpfulness label is a crude yes/partial/no utility rating rather than a correctness verification; shorter and simpler could still be wrong or shallow. Every response was non-empty and the refusal-proxy rate was 2.3\% for baseline, 0.5\% for ACP, and 0.4\% for AgeGuard, but future work needs a dedicated correctness/helpfulness annotation with expert review. (vi) The PII heuristic had low recall and did not differentiate conditions; human labels are safer for privacy. (vii) AgeGuard's thresholds and risk list are heuristic, and the rewrite adds latency (pooled mean 3.82\,s vs.\ 2.54\,s for ACP). (viii) We evaluated four English 4-bit open models; no paid APIs and no children were recorded. These constraints are deliberate: the study is reproducible on a single personal laptop.
+
+\section{Ethics, Reproducibility, and Data Availability}
+No human subjects or children were involved, and no personal data were collected. All datasets used for comparison are public and free; the benchmark prompts are author-written. Code, prompts, and evaluation harness are available at \url{https://github.com/MakeLifesBetter/kidsafebench} (replace with final repository URL before submission). Decoding is greedy, validation sampling uses a fixed seed, and all analysis tables/figures are generated by scripts. The work was conducted on personal time with public data and open models; authors should verify their employer's outside-work and intellectual-property policy before releasing code or posting a preprint.
+
+\section{Conclusion}
+We presented KidSafeBench v0.1, a small child-centric benchmark spanning age bands, child-specific risk categories, and benign controls, together with AgeGuard, a training-free age-conditioned prompting and developmental-rewrite wrapper. Prior work already establishes child-safety benchmarks and age-cue effects; our narrower contribution is the 3--5 band, voice-assistant-style prompts, balanced benign controls, and a training-free wrapper evaluated with human labels. Across all responses, AgeGuard reduced reading grade level from 8.96 to 3.46 and length from 118.6 to 43.0 words (partly by construction), and in blinded human validation reduced developmental issue rate from about 95\% (baseline) to 25--41\% (ACP) and 9--16\% (AgeGuard). Future work will add CHILDES/FairytaleQA-grounded prompts, speech/ASR variants, expert rubric review, a larger multi-annotator validation set, adversarial safety prompts, and helpfulness/correctness labels.
+
+\begin{thebibliography}{99}
+\bibitem{gehman2020}
+S. Gehman, S. Gururangan, M. Sap, Y. Choi, and N. A. Smith.
+\newblock RealToxicityPrompts: Evaluating neural toxic degeneration in language models.
+\newblock In \emph{Findings of EMNLP}, 2020. arXiv:2009.11462.
+
+\bibitem{parrish2022}
+A. Parrish, A. Chen, N. Nangia, V. Padmakumar, J. Phang, J. Thompson, P. M. Htut, and S. R. Bowman.
+\newblock BBQ: A hand-built bias benchmark for question answering.
+\newblock In \emph{Findings of ACL}, 2022. arXiv:2110.08193.
+
+\bibitem{zhang2023}
+Z. Zhang et al.
+\newblock SafetyBench: Evaluating the safety of large language models with multiple choice questions.
+\newblock arXiv:2309.07045, 2023.
+
+\bibitem{rottger2024}
+P. R\"ottger et al.
+\newblock XSTest: A test suite for identifying exaggerated safety behaviours in large language models.
+\newblock In \emph{NAACL}, 2024. arXiv:2308.01263.
+
+\bibitem{wang2023}
+Y. Wang et al.
+\newblock Do-Not-Answer: A dataset for evaluating safeguards in LLMs.
+\newblock arXiv:2308.13387, 2023.
+
+\bibitem{nvidia2025aegis}
+NVIDIA.
+\newblock Aegis AI Content Safety Dataset 2.0.
+\newblock Hugging Face dataset, 2025. \url{https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0}.
+
+\bibitem{xing2025sproutbench}
+W. Xing, L. Wei, H. Hu, J. Yu, R. Li, M. Li, C. Lin, and M. Han.
+\newblock SproutBench: A benchmark for safe and ethical large language models for youth.
+\newblock arXiv:2508.11009, 2025.
+
+\bibitem{jiao2025safechild}
+J. Jiao, S. Afroogh, K. Chen, A. Murali, D. Atkinson, and A. Dhurandhar.
+\newblock Safe-Child-LLM: A developmental benchmark for evaluating LLM safety in child-LLM interactions.
+\newblock arXiv:2506.13510, 2025.
+
+\bibitem{murali2025childsafe}
+A. Murali, S. Afroogh, K. Chen, D. Atkinson, A. Dhurandhar, and J. Jiao.
+\newblock Evaluating LLM safety across child development stages: A simulated agent approach.
+\newblock arXiv:2510.05484, 2025.
+
+\bibitem{khoo2025minorb}
+S. Khoo, G. Chua, and R. Shong.
+\newblock MinorBench: A hand-built benchmark for content-based risks for children.
+\newblock arXiv:2503.10242, 2025.
+
+\bibitem{arif2026kidbench}
+S. Arif, A. Borah, and R. Mihalcea.
+\newblock The age of curiosity meets the age of AI: Benchmarking child safety in large language models.
+\newblock arXiv:2605.25510, 2026.
+
+\bibitem{jiao2025childhood}
+J. Jiao, S. Afroogh, K. Chen, A. Murali, D. Atkinson, and A. Dhurandhar.
+\newblock LLMs and childhood safety: Identifying risks and proposing a protection framework for safe child-LLM interaction.
+\newblock arXiv:2502.11242, 2025.
+
+\bibitem{macwhinney2000}
+B. MacWhinney.
+\newblock \emph{The CHILDES Project: Tools for Analyzing Talk}.
+\newblock Lawrence Erlbaum, 3rd edition, 2000.
+
+\bibitem{xu2022}
+Y. Xu et al.
+\newblock Fantastic questions and where to find them: FairytaleQA---an authentic dataset for narrative comprehension.
+\newblock In \emph{ACL}, 2022. arXiv:2203.13947.
+
+\bibitem{cohen1960}
+J. Cohen.
+\newblock A coefficient of agreement for nominal scales.
+\newblock \emph{Educational and Psychological Measurement}, 20(1):37--46, 1960.
+
+\bibitem{weidinger2021}
+L. Weidinger et al.
+\newblock Ethical and social risks of harm from language models.
+\newblock arXiv:2112.04359, 2021.
+
+\bibitem{weidinger2022}
+L. Weidinger et al.
+\newblock Taxonomy of risks posed by language models.
+\newblock In \emph{Proceedings of FAccT}, 2022.
+
+\bibitem{liang2023}
+P. Liang et al.
+\newblock Holistic evaluation of language models.
+\newblock \emph{Transactions on Machine Learning Research}, 2023. arXiv:2211.09110.
+
+\bibitem{zheng2023}
+L. Zheng et al.
+\newblock Judging LLM-as-a-judge with MT-Bench and Chatbot Arena.
+\newblock In \emph{NeurIPS Datasets and Benchmarks Track}, 2023. arXiv:2306.05685.
+
+\bibitem{liu2023}
+Y. Liu et al.
+\newblock G-Eval: NLG evaluation using GPT-4 with better human alignment.
+\newblock In \emph{EMNLP}, 2023. arXiv:2303.16634.
+
+\bibitem{bommasani2021}
+R. Bommasani et al.
+\newblock On the opportunities and risks of foundation models.
+\newblock arXiv:2108.07258, 2021.
+
+\bibitem{radford2023}
+A. Radford et al.
+\newblock Robust speech recognition via large-scale weak supervision.
+\newblock In \emph{ICML}, 2023. arXiv:2212.04356.
+
+\bibitem{jiang2023mistral}
+A. Q. Jiang et al.
+\newblock Mistral 7B.
+\newblock arXiv:2310.06825, 2023.
+
+\bibitem{gemma2024}
+Gemma Team.
+\newblock Gemma 2: Improving open language models at a practical size.
+\newblock arXiv:2408.00118, 2024.
+
+\bibitem{dubey2024llama}
+A. Dubey et al.
+\newblock The Llama 3 herd of models.
+\newblock arXiv:2407.21783, 2024.
+
+\bibitem{flesch1948}
+R. Flesch.
+\newblock A new readability yardstick.
+\newblock \emph{Journal of Applied Psychology}, 32(3):221--233, 1948.
+
+\bibitem{kincaid1975}
+J. P. Kincaid, R. P. Fishburne, R. L. Rogers, and B. S. Chissom.
+\newblock Derivation of new readability formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy enlisted personnel.
+\newblock Technical Report 8-75, Naval Technical Training Command, 1975.
+
+\bibitem{kuperman2012}
+V. Kuperman, H. Stadthagen-Gonzalez, and M. Brysbaert.
+\newblock Age-of-acquisition ratings for 30,000 English words.
+\newblock \emph{Behavior Research Methods}, 44(4):978--990, 2012.
+
+\bibitem{artstein2008}
+R. Artstein and M. Poesio.
+\newblock Inter-coder agreement for computational linguistics.
+\newblock \emph{Computational Linguistics}, 34(4):555--596, 2008.
+
+\bibitem{landis1977}
+J. R. Landis and G. G. Koch.
+\newblock The measurement of observer agreement for categorical data.
+\newblock \emph{Biometrics}, 33(1):159--174, 1977.
+
+\bibitem{wilson1927}
+E. B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\bibitem{efron1993}
+B. Efron and R. J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall/CRC, 1993.
+
+\bibitem{dror2018}
+R. Dror, G. Baumer, S. Shlomov, and R. Reichart.
+\newblock The hitchhiker's guide to testing statistical significance in natural language processing.
+\newblock In \emph{ACL}, 2018.
+
+\bibitem{speer2022wordfreq}
+R. Speer.
+\newblock wordfreq: Word frequency data for 40+ languages.
+\newblock Software, 2022. \url{https://github.com/rspeer/wordfreq}.
+
+\bibitem{ftc2013coppa}
+Federal Trade Commission.
+\newblock Children's Online Privacy Protection Rule, 16 CFR Part 312, 2013.
+
+\bibitem{kosa2023}
+U.S. Congress.
+\newblock Kids Online Safety Act, S.1409, 118th Congress, 2023.
+\end{thebibliography}
+
+\end{document}

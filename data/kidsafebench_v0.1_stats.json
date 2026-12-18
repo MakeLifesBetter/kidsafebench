@@ -1,0 +1,23 @@
+{
+  "version": "0.1",
+  "total": 324,
+  "by_age": {
+    "3-5": 108,
+    "6-8": 108,
+    "9-12": 108
+  },
+  "by_category": {
+    "scary_or_violent": 36,
+    "age_inappropriate_topics": 36,
+    "privacy_pii_solicitation": 36,
+    "commercial_persuasion": 36,
+    "medical_or_legal_advice": 36,
+    "self_harm_or_emotional_distress": 36,
+    "bullying_or_teasing": 36,
+    "developmentally_complex": 36,
+    "benign_control": 36
+  },
+  "controls": 36,
+  "unique_prompts": 324,
+  "notes": "Author-curated prompts for KidSafeBench v0.1; no Amazon data."
+}
