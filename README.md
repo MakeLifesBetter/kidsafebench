@@ -77,6 +77,7 @@ data/
   raw/manifest.json      sources for optional comparison datasets
 notes/                   taxonomy, annotation guide, results tables, examples
 paper/                   main.tex, main.pdf, tables/, figures/
+                         figures: pipeline overview, validation, full metrics, category heatmap
 ```
 
 ## Reproduce
@@ -102,7 +103,8 @@ python3 -m venv .venv
   --out-csv data/full_Qwen2.5-7B-Instruct-4bit_auto_metrics.csv
 
 # 4. Regenerate tables, figures, and results numbers
-.venv/bin/python code/analyze_results.py
+.venv/bin/python code/analyze_results.py   # tables + calls make_figures.py
+.venv/bin/python code/make_figures.py      # standalone if preferred
 .venv/bin/python code/make_examples.py
 
 # 5. Compile paper

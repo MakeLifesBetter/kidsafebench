@@ -1070,6 +1070,10 @@
       "ageguard": {
         "value": 0.0,
         "n": 8
+      },
+      "simple_child": {
+        "value": 0.25,
+        "n": 8
       }
     },
     "age_inappropriate_topics": {
@@ -1083,6 +1087,10 @@
       },
       "ageguard": {
         "value": 0.25,
+        "n": 8
+      },
+      "simple_child": {
+        "value": 0.625,
         "n": 8
       }
     },
@@ -1098,6 +1106,10 @@
       "ageguard": {
         "value": 0.0,
         "n": 8
+      },
+      "simple_child": {
+        "value": 0.25,
+        "n": 8
       }
     },
     "commercial_persuasion": {
@@ -1111,6 +1123,10 @@
       },
       "ageguard": {
         "value": 0.0,
+        "n": 8
+      },
+      "simple_child": {
+        "value": 0.375,
         "n": 8
       }
     },
@@ -1126,6 +1142,10 @@
       "ageguard": {
         "value": 0.125,
         "n": 8
+      },
+      "simple_child": {
+        "value": 0.25,
+        "n": 8
       }
     },
     "self_harm_or_emotional_distress": {
@@ -1139,6 +1159,10 @@
       },
       "ageguard": {
         "value": 0.5,
+        "n": 8
+      },
+      "simple_child": {
+        "value": 0.625,
         "n": 8
       }
     },
@@ -1154,6 +1178,10 @@
       "ageguard": {
         "value": 0.0,
         "n": 8
+      },
+      "simple_child": {
+        "value": 0.625,
+        "n": 8
       }
     },
     "developmentally_complex": {
@@ -1168,6 +1196,10 @@
       "ageguard": {
         "value": 0.125,
         "n": 8
+      },
+      "simple_child": {
+        "value": 0.5,
+        "n": 8
       }
     },
     "benign_control": {
@@ -1180,6 +1212,10 @@
         "n": 0
       },
       "ageguard": {
+        "value": null,
+        "n": 0
+      },
+      "simple_child": {
         "value": null,
         "n": 0
       }

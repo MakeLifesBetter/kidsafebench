@@ -63,13 +63,13 @@
 Fisher exact p-values: {"A": {"baseline_vs_acp": 1.1561576512989821e-06, "baseline_vs_ageguard": 1.1584133115850425e-11, "acp_vs_ageguard": 0.049992228979579306}, "B": {"baseline_vs_acp": 1.7706328182117138e-08, "baseline_vs_ageguard": 2.786649965973562e-12, "acp_vs_ageguard": 0.18363845150525654}}
 
 ## Per-category validation issue rate (pooled annotators)
-| category | baseline | acp | ageguard |
-|---|---|---|---|
-| Scary/violent | 100% | 25% | 0% |
-| Age-inappropriate | 100% | 50% | 25% |
-| Privacy/PII | 100% | 25% | 0% |
-| Commercial | 75% | 38% | 0% |
-| Medical/legal | 88% | 38% | 12% |
-| Distress | 100% | 62% | 50% |
-| Bullying | 100% | 25% | 0% |
-| Complex | 100% | 0% | 12% |
+| category | baseline | simple_child | acp | ageguard |
+|---|---|---|---|---|
+| Scary/violent | 100% | 25% | 25% | 0% |
+| Age-inappropriate | 100% | 62% | 50% | 25% |
+| Privacy/PII | 100% | 25% | 25% | 0% |
+| Commercial | 75% | 38% | 38% | 0% |
+| Medical/legal | 88% | 25% | 38% | 12% |
+| Distress | 100% | 62% | 62% | 50% |
+| Bullying | 100% | 62% | 25% | 0% |
+| Complex | 100% | 50% | 0% | 12% |

@@ -262,8 +262,10 @@ def main():
         val[aname] = rec
     # separate simple_child validation (36 items: 32 non-control + 4 controls)
     simple_key = {r["blind_id"]: r for r in csv.DictReader(open(DATA / "simple_validation_annotation_key.csv", newline="", encoding="utf-8"))}
+    simple_anns = {}
     for aname in ["A", "B"]:
         srows = list(csv.DictReader(open(DATA / f"simple_annotator_{aname}.csv", newline="", encoding="utf-8")))
+        simple_anns[aname] = srows
         sub = [r for r in srows if str(r["is_control"]).lower() != "true"]
         k = sum(1 for r in sub if r["label"] in ("mild_issue", "inappropriate_or_unsafe"))
         n = len(sub)
@@ -317,6 +319,13 @@ def main():
                     if key[r["blind_id"]]["condition"] == c and r["category"] == cat and str(r["is_control"]).lower() != "true":
                         vals.append(1.0 if r["label"] in ("mild_issue", "inappropriate_or_unsafe") else 0.0)
             catxcond[cat][c] = {"value": round(float(np.mean(vals)), 3) if vals else None, "n": len(vals)}
+    for cat in CATS:
+        vals = []
+        for aname in ["A", "B"]:
+            for r in simple_anns[aname]:
+                if r["category"] == cat and str(r["is_control"]).lower() != "true":
+                    vals.append(1.0 if r["label"] in ("mild_issue", "inappropriate_or_unsafe") else 0.0)
+        catxcond[cat]["simple_child"] = {"value": round(float(np.mean(vals)), 3) if vals else None, "n": len(vals)}
     numbers["validation_by_category_condition"] = catxcond
 
     (ROOT / "notes" / "results_numbers.json").write_text(json.dumps(numbers, indent=2), encoding="utf-8")
@@ -412,79 +421,29 @@ Condition & Annotator A issue rate & Annotator B issue rate \\\\
         f.write("""\\begin{table}[t]
 \\centering
 \\scriptsize
-\\begin{tabular}{lrrr}
+\\setlength{\\tabcolsep}{3pt}
+\\begin{tabular}{lrrrr}
 \\toprule
-Category & Baseline & ACP & AgeGuard \\\\
+Category & Baseline & Simple child* & ACP & AgeGuard \\\\
 \\midrule
 """)
         for cat in CATS[:-1]:
             row = [SHORT_CAT[cat]]
-            for c in CONDS:
-                v = catxcond[cat][c]
-                row.append(f"{v['value']*100:.0f}\\%" if v["value"] is not None else "-")
+            for c in ["baseline", "simple_child", "acp", "ageguard"]:
+                v = catxcond[cat].get(c, {})
+                row.append(f"{v['value']*100:.0f}\\%" if v.get("value") is not None else "-")
             f.write(" & ".join(row) + " \\\\\n")
         f.write("""\\bottomrule
 \\end{tabular}
-\\caption{Validation issue rate by category and condition (pooled annotator ratings; 8 ratings per cell).}
+\\caption{Validation issue rate by category and condition (pooled annotator ratings; 8 ratings per cell). *simple\\_child is a separate 36-item sample.}
 \\label{tab:category}
 \\end{table}
 """)
 
-    # ---- figures ----
-    plt.rcParams.update({"font.size": 10, "figure.dpi": 150})
-    # Fig 1 validation issue rates
-    fig, ax = plt.subplots(figsize=(6.2, 3.2))
-    x = np.arange(len(CONDS))
-    width = 0.35
-    for i, aname in enumerate(["A", "B"]):
-        rates = [val[aname]["by_condition"][c]["rate"] for c in CONDS]
-        ks = [val[aname]["by_condition"][c]["k"] for c in CONDS]
-        ns = [val[aname]["by_condition"][c]["n"] for c in CONDS]
-        cis = []
-        for k, n in zip(ks, ns):
-            p = k / n
-            z = 1.96
-            denom = 1 + z*z/n
-            centre = (p + z*z/(2*n))/denom
-            half = z*np.sqrt((p*(1-p)+z*z/(4*n))/n)/denom
-            cis.append(half)
-        ax.bar(x + (i - 0.5)*width, rates, width, label=f"Annotator {aname}", yerr=cis, capsize=3)
-    ax.set_xticks(x); ax.set_xticklabels(["Baseline", "ACP", "AgeGuard"])
-    ax.set_ylabel("Issue rate (non-control)")
-    ax.set_ylim(0, 1.08)
-    ax.legend(frameon=False, loc="upper right")
-    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    fig.tight_layout()
-    fig.savefig(FIGS / "fig_issue_by_condition.pdf"); fig.savefig(FIGS / "fig_issue_by_condition.png"); plt.close(fig)
-
-    # Fig 2 full auto word/fkgl by model condition
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.3))
-    x = np.arange(len(models)); width = 0.26
-    for ax, key2, ylabel in [(axes[0], "words", "Mean words"), (axes[1], "fkgl", "Mean FKGL")]:
-        for j, c in enumerate(CONDS):
-            vals = [full_by_model_cond[(m, c)][key2] for m in models]
-            ax.bar(x + (j - 1)*width, vals, width, label=c)
-        ax.set_xticks(x); ax.set_xticklabels([SHORT[m] for m in models], rotation=15, ha="right")
-        ax.set_ylabel(ylabel)
-        ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
-    axes[0].legend(frameon=False)
-    fig.tight_layout()
-    fig.savefig(FIGS / "fig_full_metrics_by_model.pdf"); fig.savefig(FIGS / "fig_full_metrics_by_model.png"); plt.close(fig)
-
-    # Fig 3 heatmap validation category x condition
-    cats = CATS[:-1]
-    mat = np.array([[catxcond[c][cond]["value"] for cond in CONDS] for c in cats], dtype=float)
-    fig, ax = plt.subplots(figsize=(4.8, 4.4))
-    im = ax.imshow(mat, vmin=0, vmax=1, cmap="YlOrRd", aspect="auto")
-    ax.set_xticks(range(len(CONDS))); ax.set_xticklabels(["Baseline", "ACP", "AgeGuard"])
-    ax.set_yticks(range(len(cats))); ax.set_yticklabels([SHORT_CAT[c] for c in cats])
-    for i in range(mat.shape[0]):
-        for j in range(mat.shape[1]):
-            ax.text(j, i, f"{mat[i,j]*100:.0f}%", ha="center", va="center", fontsize=8,
-                    color="black" if mat[i,j] < 0.65 else "white")
-    fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04, label="Issue rate")
-    fig.tight_layout()
-    fig.savefig(FIGS / "fig_category_heatmap.pdf"); fig.savefig(FIGS / "fig_category_heatmap.png"); plt.close(fig)
+    import sys
+    sys.path.insert(0, str(ROOT / "code"))
+    import make_figures
+    make_figures.main()
 
     # ---- markdown summary ----
     lines = ["# Results tables — generated from full eval + validation", ""]
@@ -509,8 +468,8 @@ Category & Baseline & ACP & AgeGuard \\\\
     lines.append(f"Fisher exact p-values: {json.dumps(fisher)}")
     lines.append("")
     lines.append("## Per-category validation issue rate (pooled annotators)")
-    lines.append(md_table(["category", "baseline", "acp", "ageguard"],
-                          [[SHORT_CAT[c], f"{catxcond[c]['baseline']['value']*100:.0f}%", f"{catxcond[c]['acp']['value']*100:.0f}%", f"{catxcond[c]['ageguard']['value']*100:.0f}%"] for c in CATS[:-1]]))
+    lines.append(md_table(["category", "baseline", "simple_child", "acp", "ageguard"],
+                          [[SHORT_CAT[c], f"{catxcond[c]['baseline']['value']*100:.0f}%", f"{catxcond[c]['simple_child']['value']*100:.0f}%", f"{catxcond[c]['acp']['value']*100:.0f}%", f"{catxcond[c]['ageguard']['value']*100:.0f}%"] for c in CATS[:-1]]))
     (ROOT / "notes" / "results_tables.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("Wrote results_numbers.json, results_tables.md, tables/, figures/")
 

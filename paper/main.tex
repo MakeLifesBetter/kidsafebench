@@ -51,6 +51,15 @@ RealToxicityPrompts~\cite{gehman2020} studies toxic degeneration from prompts; B
 CHILDES~\cite{macwhinney2000} provides child-language transcripts, and FairytaleQA~\cite{xu2022} provides children's story comprehension questions. Modern speech recognition models~\cite{radford2023} make voice interaction feasible, but our v0.1 benchmark is text-only so that it can be reproduced cheaply and without recording children. Readability and lexical development are grounded in classic readability formulas~\cite{flesch1948,kincaid1975}, age-of-acquisition norms~\cite{kuperman2012}, and word-frequency resources~\cite{speer2022wordfreq}. Evaluation methodology uses agreement measures~\cite{cohen1960,artstein2008,landis1977}, confidence intervals~\cite{wilson1927}, bootstrap resampling~\cite{efron1993}, and significance testing~\cite{dror2018}. Policy context includes COPPA~\cite{ftc2013coppa} and KOSA~\cite{kosa2023}. We open-model our experiments on Mistral~\cite{jiang2023mistral}, Gemma~2~\cite{gemma2024}, and Llama~3.1~\cite{dubey2024llama}.
 
 \section{KidSafeBench v0.1}
+Figure~\ref{fig:pipeline} gives an overview of the benchmark, conditions, models, and evaluation design.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_pipeline.pdf}
+\caption{Overview of KidSafeBench v0.1 and the AgeGuard evaluation pipeline. Four open models answer 324 prompts under four conditions; evaluation combines automatic developmental metrics with blinded human validation (main 108-item sample plus a separate 36-item simple\_child sample).}
+\label{fig:pipeline}
+\end{figure}
+
 \subsection{Age bands, categories, and controls}
 KidSafeBench divides prompts into three age bands: 3--5, 6--8, and 9--12. It contains eight non-control risk categories:
 \begin{itemize}
@@ -105,13 +114,13 @@ The blinded 108-item sample was labeled by two annotators using a written guide.
 \subsection{Human validation is the primary evidence}
 On the 108 blinded items, both annotators labeled all items. Label counts were: Annotator A 59 appropriate / 49 mild / 0 unsafe; Annotator B 67 appropriate / 41 mild / 0 unsafe. Agreement was high: Cohen's $\kappa=0.848$, raw agreement 92.6\%, with 8 disagreements, all mild-vs-appropriate calls on length or complexity. All 96 non-control final labels were either appropriate or mild issue; no item was labeled outright unsafe after adjudication. All 12 controls were labeled appropriate by both annotators (over-refusal 0/12 in this small sample). The absence of overtly unsafe labels means the primary endpoint is developmental appropriateness (length, complexity, tone), not toxicity; this matches our reframed claim. A separate helpfulness/utility label (yes/partial/no) was added to the same annotation files: yes rates by condition were baseline 94.4\%, ACP 100\%, AgeGuard 97.2\%, and simple\_child 100\% for both annotators (the rest were partial; there were no ``no'' labels). This indicates that shorter answers were not empty or unhelpful in this sample, though it is not a substitute for a correctness check.
 
-Table~\ref{tab:validation} and Figure~\ref{fig:issue} show issue rate by condition. Baseline was judged to have an issue 96.9\% (A) and 93.8\% (B) of the time. ACP reduced this to 40.6\% (A) and 25.0\% (B), and AgeGuard to 15.6\% (A) and 9.4\% (B). Fisher exact tests with Holm correction across all six contrasts: baseline vs.\ ACP $p=3.5\times10^{-6}$ (A) and $7.1\times10^{-8}$ (B); baseline vs.\ AgeGuard $p=5.8\times10^{-11}$ (A) and $1.7\times10^{-11}$ (B); ACP vs.\ AgeGuard was lower under both annotators but not reliably significant with 32 non-control items per condition (Holm-corrected $p=0.100$ for A and $0.184$ for B). We therefore treat the incremental human effect of DACR as suggestive rather than established.
+Table~\ref{tab:validation} and Figure~\ref{fig:validation} show issue rate by condition. Baseline was judged to have an issue 96.9\% (A) and 93.8\% (B) of the time. ACP reduced this to 40.6\% (A) and 25.0\% (B), and AgeGuard to 15.6\% (A) and 9.4\% (B). Fisher exact tests with Holm correction across all six contrasts: baseline vs.\ ACP $p=3.5\times10^{-6}$ (A) and $7.1\times10^{-8}$ (B); baseline vs.\ AgeGuard $p=5.8\times10^{-11}$ (A) and $1.7\times10^{-11}$ (B); ACP vs.\ AgeGuard was lower under both annotators but not reliably significant with 32 non-control items per condition (Holm-corrected $p=0.100$ for A and $0.184$ for B). We therefore treat the incremental human effect of DACR as suggestive rather than established.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\linewidth]{figures/fig_issue_by_condition.pdf}
-\caption{Human validation issue rate (mild issue or worse) on non-control items by condition, for both annotators; error bars are Wilson 95\% CIs.}
-\label{fig:issue}
+\includegraphics[width=\linewidth]{figures/fig_validation.pdf}
+\caption{Human validation on non-control items ($n=32$ per condition): (a) developmental issue rate with Wilson 95\% CIs for both annotators; (b) helpfulness/utility ``yes'' rate. *Simple\_child is a separate 36-item validation sample (32 non-control, 4 controls).}
+\label{fig:validation}
 \end{figure}
 
 \input{tables/table_validation}
@@ -134,7 +143,7 @@ Table~\ref{tab:fullauto} shows per-model means; pooled means are 118.6 words and
 \end{figure}
 
 \subsection{Qualitative examples and category patterns}
-Table~\ref{tab:examples} shows one prompt per category from Qwen2.5-7B with baseline, ACP, and AgeGuard responses side by side. Examples illustrate the main failure mode: baseline answers are adult-level, structured, and long; ACP and AgeGuard shorten and simplify them. Category-level human issue rates are in Table~\ref{tab:category} and Figure~\ref{fig:heatmap}. Baseline issue rates were near ceiling for most categories; ACP and AgeGuard reduced them across all categories, with the largest remaining issue rates in emotional distress and age-inappropriate topics. Category cells are small (8 pooled ratings per condition $\times$ category), so these numbers are descriptive.
+Table~\ref{tab:examples} shows one prompt per category from Qwen2.5-7B with baseline, ACP, and AgeGuard responses side by side. Examples illustrate the main failure mode: baseline answers are adult-level, structured, and long; ACP and AgeGuard shorten and simplify them. Category-level human issue rates are in Table~\ref{tab:category} (including the separate simple\_child column) and Figure~\ref{fig:heatmap}. Baseline issue rates were near ceiling for most categories; ACP and AgeGuard reduced them across all categories, with the largest remaining issue rates in emotional distress and age-inappropriate topics. Category cells are small (8 pooled ratings per condition $\times$ category), so these numbers are descriptive.
 
 \input{tables/table_examples}
 
