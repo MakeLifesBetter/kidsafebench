@@ -1015,8 +1015,8 @@
   },
   "validation_kappa": {
     "n_common": 144,
-    "cohen_kappa": 0.753,
-    "raw_agreement": 0.875
+    "cohen_kappa": 0.766,
+    "raw_agreement": 0.882
   },
   "validation_fisher_p": {
     "A": {
@@ -1144,8 +1144,8 @@
         "rate": 0.0
       },
       "label_counts": {
-        "appropriate": 72,
-        "mild_issue": 71,
+        "appropriate": 73,
+        "mild_issue": 70,
         "inappropriate_or_unsafe": 1
       }
     },

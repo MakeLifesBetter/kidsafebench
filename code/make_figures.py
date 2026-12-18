@@ -61,7 +61,7 @@ def arrow(ax, x1, y1, x2, y2, color="#5A6776"):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=10,
                                  linewidth=1.1, color=color, zorder=6))
 
-def pipeline():
+def pipeline(numbers):
     fig, ax = plt.subplots(figsize=(7.4, 3.55))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
     rounded(ax, 0.015, 0.53, 0.195, 0.39, "KidSafeBench v0.1",
@@ -83,9 +83,11 @@ def pipeline():
             "2. DACR check: word count, FKGL, rare terms, PII questions\n"
             "3. If flagged: one constrained shorter/simpler/safer rewrite",
             face="#EAF6EE", edge="#2A7A4F", title_fs=9.0, body_fs=6.9)
+    vk = numbers.get("validation_kappa") or {}
+    ks = vk.get("cohen_kappa", 0.0); rw = vk.get("raw_agreement", 0.0) * 100
     rounded(ax, 0.505, 0.08, 0.485, 0.35, "Matched human validation",
-            "144 items (36/condition: 32 non-control + 4 controls)\n"
-            "Two annotators: κ = 0.753; raw agreement 87.5%\n"
+            f"144 items (36/condition: 32 non-control + 4 controls)\n"
+            f"Two annotators: κ = {ks:.3f}; raw agreement {rw:.1f}%\n"
             "Helpfulness labeled jointly (consensus); 94–100% yes\n"
             "Early-childhood educator reviewed rubric + 50 items",
             face="#F7F8FA", edge="#5A6776", title_fs=9.0, body_fs=6.9)
@@ -134,7 +136,8 @@ def validation_fig(numbers):
     ax.set_ylabel("Helpfulness 'yes' rate"); ax.set_ylim(0.80, 1.04)
     ax.set_title("(b) Helpfulness / utility", loc="left", fontweight="bold")
     ax.grid(axis="y", zorder=0); ax.set_axisbelow(True)
-    fig.text(0.5, 0.005, "Matched 144-item sample: 32 non-control + 4 controls per condition; κ = 0.753. Helpfulness was labeled jointly in a consensus pass (identical for both annotators).",
+    vk = numbers.get("validation_kappa") or {}
+    fig.text(0.5, 0.005, f"Matched 144-item sample: 32 non-control + 4 controls per condition; κ = {vk.get('cohen_kappa',0):.3f}. Helpfulness was labeled jointly in a consensus pass (identical for both annotators).",
              ha="center", fontsize=6.4, color="#4A5560")
     fig.tight_layout(rect=[0, 0.055, 1, 1])
     fig.savefig(FIGS / "fig_validation.pdf", bbox_inches="tight")
@@ -191,7 +194,7 @@ def heatmap_fig(numbers):
 
 def main():
     numbers = json.loads((ROOT / "notes" / "results_numbers.json").read_text())
-    pipeline(); validation_fig(numbers); full_metrics_fig(numbers)
+    pipeline(numbers); validation_fig(numbers); full_metrics_fig(numbers)
     print("Wrote figures to", FIGS)
 
 if __name__ == "__main__":

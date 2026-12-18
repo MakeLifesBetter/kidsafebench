@@ -8,7 +8,7 @@ This repository contains the 324-prompt benchmark, evaluation harness, model res
 > Vishnu Theja Reddy MJ (independent researcher)
 
 - **Paper PDF:** [`paper/main.pdf`](paper/main.pdf)
-- **LaTeX source (ACL preprint style):** [`paper/main.tex`](paper/main.tex)
+- **LaTeX source (ACL review style, anonymized):** [`paper/main.tex`](paper/main.tex), bibliography: [`paper/references.bib`](paper/references.bib)
 - **Prompt dataset:** [`data/kidsafebench_v0.1.jsonl`](data/kidsafebench_v0.1.jsonl) / [`.csv`](data/kidsafebench_v0.1.csv)
 
 ## What we are doing
@@ -32,7 +32,7 @@ We built:
 
 ## Key results
 
-**Matched 144-item human validation (Cohen's κ = 0.753, raw agreement 87.5%; 18 mild-vs-appropriate disagreements; no third adjudicator):**
+**Matched 144-item human validation (Cohen's κ = 0.766, raw agreement 88.2%; 17 mild-vs-appropriate disagreements; no third adjudicator):**
 
 | Condition | Annotator A issue rate | Annotator B issue rate |
 |---|---:|---:|
@@ -59,7 +59,7 @@ data/
   kidsafebench_v0.1.*    324 prompts + metadata + stats
   full_*                 responses + automatic metrics for 4 models (main conditions)
   full_extra_*simple*    simple_child responses + automatic metrics
-  validation_*           matched 144-item sheet, key, annotator A/B labels, scores
+  validation_*           matched 144-item sheet, key, annotator A/B labels, scores, expert-review sheet
   expert_review_sheet.csv  50-item independent educator review
   raw/manifest.json      sources for optional comparison datasets
 notes/                   taxonomy, annotation guide, results tables, examples,

@@ -187,8 +187,8 @@ def main():
     }
     # stats
     stat_out = {}
-    comps = [("baseline", "simple_child"), ("baseline", "child_mode"), ("baseline", "acp"), ("baseline", "ageguard"), ("simple_child", "acp"), ("simple_child", "ageguard"), ("child_mode", "acp"), ("child_mode", "ageguard"), ("acp", "ageguard")]
-    comps = [(a, b) for a, b in comps if any(r["condition"] == a for r in full) and any(r["condition"] == b for r in full)]
+    comps = [("baseline", "simple_child"), ("baseline", "acp"), ("baseline", "ageguard"),
+             ("simple_child", "acp"), ("simple_child", "ageguard"), ("acp", "ageguard")]
     for metric in ["word_count", "flesch_kincaid_grade", "rare_word_count", "risk_term_count", "pii_question_heuristic"]:
         d = {}
         for c1, c2 in comps:
@@ -412,12 +412,15 @@ Condition & Annotator A & Annotator B \\\\
             a = val["A"]["by_condition"][c]; b = val["B"]["by_condition"][c]
             label = c.replace("_", "\\_")
             f.write(f"{label} & {a['rate']*100:.1f}\\% ({a['k']}/{a['n']}) & {b['rate']*100:.1f}\\% ({b['k']}/{b['n']}) \\\\\n")
+        vk = numbers.get("validation_kappa") or {}
+        kappa_s = vk.get("cohen_kappa", 0.0)
+        raw_s = vk.get("raw_agreement", 0.0) * 100
         f.write("""\\bottomrule
 \\end{tabular}
-\\caption{Human validation issue rate (mild issue or worse) on non-control items (32 per condition; matched 144-item sample across all four conditions). Both annotators labeled all 144 items; Cohen's $\\kappa=0.753$, raw agreement 87.5\\%.}
+\\caption{Human validation issue rate (mild issue or worse) on non-control items (32 per condition; matched 144-item sample across all four conditions). Both annotators labeled all 144 items; Cohen's $\\kappa=%.3f$, raw agreement %.1f\\%%.}
 \\label{tab:validation}
 \\end{table}
-""")
+""" % (kappa_s, raw_s))
     # Category table (validation pooled annotators)
     with open(TABS / "table_category.tex", "w", encoding="utf-8") as f:
         f.write("""\\begin{table}[t]
