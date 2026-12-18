@@ -80,7 +80,7 @@ def pipeline(numbers):
         arrow(ax, x1, 0.725, x2, 0.725)
     rounded(ax, 0.015, 0.08, 0.455, 0.35, "AgeGuard: training-free wrapper",
             "1. ACP: age-conditioned system prompt\n(simple words, short sentences, no PII, no brands, no dosing)\n"
-            "2. DACR check: word count, FKGL, rare terms, PII questions\n"
+            "2. DACR: words, avg sentence length, FKGL, rare words,\n   risk terms, PII questions\n"
             "3. If flagged: one constrained shorter/simpler/safer rewrite",
             face="#EAF6EE", edge="#2A7A4F", title_fs=9.0, body_fs=6.9)
     vk = numbers.get("validation_kappa") or {}
