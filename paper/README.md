@@ -12,3 +12,5 @@
   Or upload `paper/` to Overleaf and compile.
 - If you change data/results, rerun `code/analyze_results.py`, `code/make_examples.py`, then recompile.
 - Venue note: ACL review style is provided (8 pages before references; appendices after references). Before submission, create the anonymous repository at `https://anonymous.4open.science/r/kidsafebench` (or replace the URL in `main.tex` with your anonymized link) and confirm the educator's preferred named acknowledgment; for CHI/IDC, use ACM `sigconf`.
+
+- Review version omits Acknowledgments (ACL forbids them at review time); add a camera-ready Acknowledgments section crediting the educator by name with consent.

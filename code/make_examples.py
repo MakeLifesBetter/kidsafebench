@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate paper/tables/table_examples.tex and notes/examples.md from Qwen responses."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,7 @@ def find(prompt, cat):
     return None
 
 def esc(s):
+    s = re.sub(r'"\s*([^"]*?)\s*"', lambda m: "``" + m.group(1) + "''", s)
     for a, b in [("\\", "\\textbackslash{}"), ("&", "\\&"), ("%", "\\%"), ("$", "\\$"),
                  ("#", "\\#"), ("_", "\\_"), ("{", "\\{"), ("}", "\\}"),
                  ("~", "\\textasciitilde{}"), ("^", "\\textasciicircum{}")]:

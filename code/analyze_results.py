@@ -429,7 +429,7 @@ Condition & Annotator A & Annotator B \\\\
 \\setlength{\\tabcolsep}{2pt}
 \\begin{tabular}{lrrrr}
 \\toprule
-Category & Baseline & Simple child* & ACP & AgeGuard \\\\
+Category & Baseline & Simple child & ACP & AgeGuard \\\\
 \\midrule
 """)
         for cat in CATS[:-1]:
