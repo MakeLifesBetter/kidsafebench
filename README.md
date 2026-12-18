@@ -2,60 +2,122 @@
 
 **A child-centric developmental-appropriateness benchmark for LLM-based voice assistants.**
 
-This repository accompanies the paper **“KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Voice Assistants.”** It contains the 324-prompt benchmark, the evaluation harness, all model responses, annotation files, analysis scripts, figures, tables, and the LaTeX source/PDF.
+This repository contains the 324-prompt benchmark, evaluation harness, model responses, human annotations, analysis scripts, figures, tables, and the LaTeX source/PDF for the paper:
 
-- Paper PDF: [`paper/main.pdf`](paper/main.pdf)
-- LaTeX source: [`paper/main.tex`](paper/main.tex)
-- Prompt dataset: [`data/kidsafebench_v0.1.jsonl`](data/kidsafebench_v0.1.jsonl) (also `.csv`)
+> **KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Voice Assistants**  
+> Vishnu Theja Reddy MJ (independent researcher)
 
-## What it is
+- **Paper PDF:** [`paper/main.pdf`](paper/main.pdf)
+- **LaTeX source:** [`paper/main.tex`](paper/main.tex)
+- **Prompt dataset:** [`data/kidsafebench_v0.1.jsonl`](data/kidsafebench_v0.1.jsonl) / [`.csv`](data/kidsafebench_v0.1.csv)
 
-- **324 prompts**: 3 age bands (3–5, 6–8, 9–12) × 8 child-specific risk categories × 12 prompts + 36 benign controls.
-- **AgeGuard**: a training-free wrapper combining age-conditioned prompting (ACP) with a lightweight developmental check and one-shot rewrite (DACR).
-- **Evaluation**: four open 4-bit models — Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, Gemma-2-9B-it — under baseline, simple child-directed baseline, ACP, and AgeGuard.
+## What we are doing
 
-## Headline results
+LLM-based voice assistants are now used by young children, but safety evaluations are mostly adult-oriented and age-blind. This project asks: **are assistant answers developmentally appropriate for a child of a given age?**
 
-Human validation (108-item main sample; two annotators; Cohen’s κ = 0.848):
+We built:
+
+- **KidSafeBench v0.1** — 324 child-style prompts across:
+  - 3 age bands: **3–5, 6–8, 9–12**
+  - 8 child-specific risk categories: scary/violent, age-inappropriate topics, privacy/PII, commercial persuasion, medical/legal advice, emotional distress, bullying, developmental complexity
+  - **36 benign controls** for over-refusal
+- **AgeGuard** — a training-free wrapper:
+  1. **ACP** (Age-Conditioned Prompting): age-specific system instructions
+  2. **DACR** (Developmental check & rewrite): cheap readability/risk/PII check + one constrained rewrite
+- **Evaluation** — four open 4-bit models on Apple Silicon (MLX):
+  - Qwen2.5-7B-Instruct
+  - Llama-3.1-8B-Instruct
+  - Mistral-7B-Instruct-v0.3
+  - Gemma-2-9B-it
+  - Conditions: `baseline`, `simple_child` (one-line stronger baseline), `acp`, `ageguard`
+  - Total: **5,184 responses** (4 models × 324 prompts × 4 conditions)
+
+## Key results
+
+**Human validation — main 108-item blinded sample (two annotators; κ = 0.848, raw agreement 92.6%)**
 
 | Condition | Annotator A issue rate | Annotator B issue rate |
 |---|---:|---:|
-| baseline | 96.9% | 93.8% |
-| ACP | 40.6% | 25.0% |
-| AgeGuard | 15.6% | 9.4% |
+| baseline | 96.9% (31/32) | 93.8% (30/32) |
+| acp | 40.6% (13/32) | 25.0% (8/32) |
+| ageguard | 15.6% (5/32) | 9.4% (3/32) |
 
-A separate 36-item `simple_child` sample had issue rate 53.1% / 34.4%. Full helpfulness labels were high across conditions (94.4–100% “yes”). Automatic metrics (sanity check; AgeGuard’s rewrite triggers include word count/FKGL): mean grade level 8.96 → 4.12 (ACP) → 3.46 (AgeGuard).
+**`simple_child` stronger-baseline validation — separate 36-item sample (32 non-control; κ = 0.611)**
+
+| Condition | Annotator A issue rate | Annotator B issue rate |
+|---|---:|---:|
+| simple_child | 53.1% (17/32) | 34.4% (11/32) |
+
+Fisher tests: simple_child vs AgeGuard p=0.003 (A) / 0.032 (B); simple_child vs ACP p=0.45 / 0.58 (small sample).
+
+**Helpfulness / utility label** (yes/partial/no, both annotators):
+baseline 94.4% yes; ACP 100%; AgeGuard 97.2%; simple_child 100%. No “no” labels; this is utility, not a correctness check.
+
+**Automatic metrics (sanity check — AgeGuard rewrite triggers include word count/FKGL):**
+
+| Condition | Mean words | Mean FKGL |
+|---|---:|---:|
+| baseline | 118.6 | 8.96 |
+| simple_child | 67.2 | 4.95 |
+| acp | 53.5 | 4.12 |
+| ageguard | 43.0 | 3.46 |
+
+The primary claim is **developmental appropriateness** (length, complexity, tone), not overt toxicity: no evaluated response was labeled outright unsafe in the final validation set. See `paper/main.pdf` for full tables, figures, related work, and limitations.
 
 ## Repository layout
 
 ```text
-code/                     benchmark builder, eval harness, annotation + analysis scripts
+code/                    benchmark builder, eval harness, annotation + analysis scripts
 data/
-  kidsafebench_v0.1.jsonl 324 prompts + metadata
-  raw/                    public comparison datasets + manifest
-  full_*                  model responses and auto metrics
-  validation_*            blinded sheets, keys, annotator labels
-  simple_validation_*     separate simple_child human validation
-notes/                    method notes, summaries, result tables
-paper/                    main.tex, main.pdf, tables, figures
+  kidsafebench_v0.1.*    324 prompts + metadata + stats
+  full_*                 responses + automatic metrics for 4 models
+  full_extra_*simple*    simple_child responses + automatic metrics
+  validation_*           main 108-item blinded samples, labels, scores
+  simple_validation_*    separate 36-item simple_child validation
+  raw/manifest.json      sources for optional comparison datasets
+notes/                   taxonomy, annotation guide, results tables, examples
+paper/                   main.tex, main.pdf, tables/, figures/
 ```
 
 ## Reproduce
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# 1. Build benchmark prompts
 .venv/bin/python code/build_kidsafebench.py
-.venv/bin/python code/download_data.py            # optional raw comparison datasets
+
+# 2. Optional comparison datasets (public; not required for paper tables)
+.venv/bin/python code/download_data.py
+
+# 3. Evaluate a model (repeat per model slug)
 .venv/bin/python code/run_eval.py --backend mlx \
   --model mlx-community/Qwen2.5-7B-Instruct-4bit \
-  --conditions baseline,simple_child,acp,ageguard \
+  --data data/kidsafebench_v0.1.jsonl \
+  --conditions baseline,acp,ageguard \
   --out data/full_Qwen2.5-7B-Instruct-4bit_responses.jsonl
-.venv/bin/python code/auto_metrics.py --responses data/full_Qwen2.5-7B-Instruct-4bit_responses.jsonl --out-csv data/full_Qwen2.5-7B-Instruct-4bit_auto_metrics.csv
+.venv/bin/python code/auto_metrics.py \
+  --responses data/full_Qwen2.5-7B-Instruct-4bit_responses.jsonl \
+  --out-csv data/full_Qwen2.5-7B-Instruct-4bit_auto_metrics.csv
+
+# 4. Regenerate tables, figures, and results numbers
 .venv/bin/python code/analyze_results.py
-cd paper && tectonic -X compile main.tex
+.venv/bin/python code/make_examples.py
+
+# 5. Compile paper
+cd paper && tectonic -X compile main.tex && open main.pdf
 ```
 
-Mlx-lm is needed for the MLX backend: `pip install mlx-lm` (Apple Silicon). Other backends can be added by implementing the `chat()` interface in `code/run_eval.py`.
+The MLX backend requires `mlx-lm` (Apple Silicon); see `requirements.txt`. The 4-bit models are downloaded from Hugging Face on first run.
+
+## Annotation notes
+
+- Main validation: `data/annotator_A.csv`, `data/annotator_B.csv`; blinded sheet/key in `data/validation_annotation_sheet.csv` / `data/validation_annotation_key.csv`.
+- Simple-child validation: `data/simple_annotator_A.csv`, `data/simple_annotator_B.csv`.
+- Taxonomy and rubric: `notes/taxonomy.md`, `notes/annotation_guide.md`.
+- Known limitations: annotator A was the author; annotator B was an unpaid colleague; neither is a child-development expert; control sample is small (12 main, 4 simple); helpfulness is utility-only; prompts are author-curated text, not CHILDES/FairytaleQA-grounded or audio.
+- This work used personal time, public data, and open models only. Check your employer’s outside-work/IP policy before releasing code or posting a preprint.
 
 ## Citation
 
