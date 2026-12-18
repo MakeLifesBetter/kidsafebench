@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "n": 1296,
+    "any_markdown_rate": 0.568,
+    "bullet_rate": 0.26
+  },
+  "simple_child": {
+    "n": 1296,
+    "any_markdown_rate": 0.063,
+    "bullet_rate": 0.017
+  },
+  "acp": {
+    "n": 1296,
+    "any_markdown_rate": 0.021,
+    "bullet_rate": 0.007
+  },
+  "ageguard": {
+    "n": 1296,
+    "any_markdown_rate": 0.013,
+    "bullet_rate": 0.005
+  }
+}

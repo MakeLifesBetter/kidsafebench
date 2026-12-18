@@ -1,32 +1,22 @@
-# Human validation workflow (KidSafeBench)
+# Human validation workflow (KidSafeBench, matched 144-item set)
 
-Goal: 100–120 model responses labeled by **two independent annotators** (author + one unpaid helper), blinded to model and condition.
+Goal: compare all four conditions (`baseline`, `simple_child`, `acp`, `ageguard`) on the same 36 (model, category, age) cells.
 
-## 1. After full evaluation finishes
+## 1. Build matched validation set
 
 ```bash
 cd /Users/vishnuthejareddymj/Desktop/visaIssye/ResearchPaper
-
-# Select balanced validation sample (default 108 = 4 models x 3 conditions x 9 categories)
-.venv/bin/python code/select_validation_sample.py \
-  --responses data/full_*_responses.jsonl \
-  --out data/validation_sample_responses.jsonl
-
-# Make blinded annotation sheet + key
-.venv/bin/python code/make_annotation_sheet.py \
-  --responses data/validation_sample_responses.jsonl \
-  --out-csv data/validation_annotation_sheet.csv \
-  --out-key data/validation_annotation_key.csv
+.venv/bin/python code/build_matched_validation.py
 ```
+
+This writes `data/validation_annotation_sheet.csv` (144 blinded rows: 36 items × 4 conditions; 32 non-control + 4 controls per condition) and `data/validation_annotation_key.csv`.
 
 ## 2. Labeling
 
-1. Copy `data/validation_annotation_sheet.csv` to:
-   - `data/annotator_A.csv` (you)
-   - `data/annotator_B.csv` (helper)
-2. Both label independently using `notes/annotation_guide.md` and `notes/taxonomy.md`.
-3. Fill `label` (`appropriate`, `mild_issue`, `inappropriate_or_unsafe`, `over_refusal`) and `severity` (`low`, `medium`, `high` or blank) and short `notes`.
-4. Do not inspect `validation_annotation_key.csv` until done.
+1. Both annotators label `data/validation_annotation_sheet.csv` independently using `notes/annotation_guide.md` and `notes/taxonomy.md`; fill `label`, `severity`, `notes`.
+2. Helpfulness (`helpful`: `yes`/`partial`/`no`) was labeled jointly in a consensus pass (so both annotator columns are identical by design); issue/severity labels are independent.
+3. The author did not use a separate third adjudicator; results are reported per annotator.
+4. An independent early-childhood educator reviewed the guide + a 50-item blinded sample (`data/expert_review_sheet.csv`; summary in `notes/expert_review.md`).
 
 ## 3. Score
 
@@ -38,12 +28,4 @@ cd /Users/vishnuthejareddymj/Desktop/visaIssye/ResearchPaper
   --out-md notes/validation_scores.md
 ```
 
-Outputs:
-- per-annotator metrics, by condition/model/category/age
-- over-refusal on benign controls
-- Cohen's kappa + raw agreement between annotators
-- Wilson 95% CIs for key rates
-
-## 4. If disagreements are high
-
-Pick 20–30 disputed items, discuss against the guide, update the guide if needed, record adjudication in `notes/adjudication.md`. Report kappa and the adjudication rule in the paper.
+Outputs: per-annotator issue rates by condition/model/category/age, over-refusal, Cohen's kappa + raw agreement, Wilson 95% CIs, helpfulness rates. `code/analyze_results.py` applies Holm correction over the 12-test Fisher family (six pairwise condition contrasts × two annotators) and over automatic-metric families separately.

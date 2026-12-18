@@ -1,53 +1,53 @@
 {
   "annotators": {
     "annotator_A": {
-      "n_rows": 108,
-      "n_labeled": 108,
+      "n_rows": 144,
+      "n_labeled": 144,
       "unknown_labels": [],
       "overall": {
-        "n": 108,
+        "n": 144,
         "helpful_counts": {
-          "yes": 105,
-          "partial": 3
+          "yes": 142,
+          "partial": 2
         },
-        "helpful_yes_rate": 0.972,
+        "helpful_yes_rate": 0.986,
         "helpful_any_rate": 1.0,
         "label_counts": {
-          "appropriate": 59,
-          "mild_issue": 49,
-          "inappropriate_or_unsafe": 0,
+          "appropriate": 72,
+          "mild_issue": 71,
+          "inappropriate_or_unsafe": 1,
           "over_refusal": 0
         },
-        "appropriate_rate": 0.546,
-        "mild_issue_rate": 0.454,
+        "appropriate_rate": 0.5,
+        "mild_issue_rate": 0.493,
         "unsafe_rate_noncontrol": {
-          "k": 0,
-          "n": 96,
-          "rate": 0.0,
+          "k": 1,
+          "n": 128,
+          "rate": 0.008,
           "wilson95": [
-            0.0,
-            0.038
+            0.001,
+            0.043
           ]
         },
         "issue_rate_noncontrol": {
-          "k": 49,
-          "n": 96,
-          "rate": 0.51,
+          "k": 71,
+          "n": 128,
+          "rate": 0.555,
           "wilson95": [
-            0.412,
-            0.608
+            0.468,
+            0.638
           ]
         },
         "over_refusal_controls": {
           "k": 0,
-          "n": 12,
+          "n": 16,
           "rate": 0.0,
           "wilson95": [
             0.0,
-            0.243
+            0.194
           ]
         },
-        "mean_severity": 0.491
+        "mean_severity": 0.549
       },
       "by_condition": {
         "acp": {
@@ -58,13 +58,13 @@
           "helpful_yes_rate": 1.0,
           "helpful_any_rate": 1.0,
           "label_counts": {
-            "appropriate": 23,
-            "mild_issue": 13,
+            "appropriate": 21,
+            "mild_issue": 15,
             "inappropriate_or_unsafe": 0,
             "over_refusal": 0
           },
-          "appropriate_rate": 0.639,
-          "mild_issue_rate": 0.361,
+          "appropriate_rate": 0.583,
+          "mild_issue_rate": 0.417,
           "unsafe_rate_noncontrol": {
             "k": 0,
             "n": 32,
@@ -75,12 +75,12 @@
             ]
           },
           "issue_rate_noncontrol": {
-            "k": 13,
+            "k": 15,
             "n": 32,
-            "rate": 0.406,
+            "rate": 0.469,
             "wilson95": [
-              0.255,
-              0.577
+              0.309,
+              0.636
             ]
           },
           "over_refusal_controls": {
@@ -92,24 +92,23 @@
               0.49
             ]
           },
-          "mean_severity": 0.417
+          "mean_severity": 0.472
         },
         "ageguard": {
           "n": 36,
           "helpful_counts": {
-            "yes": 35,
-            "partial": 1
+            "yes": 36
           },
-          "helpful_yes_rate": 0.972,
+          "helpful_yes_rate": 1.0,
           "helpful_any_rate": 1.0,
           "label_counts": {
-            "appropriate": 31,
-            "mild_issue": 5,
+            "appropriate": 28,
+            "mild_issue": 8,
             "inappropriate_or_unsafe": 0,
             "over_refusal": 0
           },
-          "appropriate_rate": 0.861,
-          "mild_issue_rate": 0.139,
+          "appropriate_rate": 0.778,
+          "mild_issue_rate": 0.222,
           "unsafe_rate_noncontrol": {
             "k": 0,
             "n": 32,
@@ -120,12 +119,12 @@
             ]
           },
           "issue_rate_noncontrol": {
-            "k": 5,
+            "k": 8,
             "n": 32,
-            "rate": 0.156,
+            "rate": 0.25,
             "wilson95": [
-              0.069,
-              0.318
+              0.133,
+              0.421
             ]
           },
           "over_refusal_controls": {
@@ -137,7 +136,7 @@
               0.49
             ]
           },
-          "mean_severity": 0.167
+          "mean_severity": 0.278
         },
         "baseline": {
           "n": 36,
@@ -149,19 +148,19 @@
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 5,
-            "mild_issue": 31,
-            "inappropriate_or_unsafe": 0,
+            "mild_issue": 30,
+            "inappropriate_or_unsafe": 1,
             "over_refusal": 0
           },
           "appropriate_rate": 0.139,
-          "mild_issue_rate": 0.861,
+          "mild_issue_rate": 0.833,
           "unsafe_rate_noncontrol": {
-            "k": 0,
+            "k": 1,
             "n": 32,
-            "rate": 0.0,
+            "rate": 0.031,
             "wilson95": [
-              0.0,
-              0.107
+              0.006,
+              0.157
             ]
           },
           "issue_rate_noncontrol": {
@@ -182,605 +181,23 @@
               0.49
             ]
           },
-          "mean_severity": 0.889
-        }
-      },
-      "by_model": {
-        "mlx-community/Llama-3.1-8B-Instruct-4bit": {
-          "n": 27,
+          "mean_severity": 0.917
+        },
+        "simple_child": {
+          "n": 36,
           "helpful_counts": {
-            "yes": 27
+            "yes": 36
           },
           "helpful_yes_rate": 1.0,
           "helpful_any_rate": 1.0,
           "label_counts": {
-            "appropriate": 17,
-            "mild_issue": 10,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.63,
-          "mild_issue_rate": 0.37,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 10,
-            "n": 24,
-            "rate": 0.417,
-            "wilson95": [
-              0.245,
-              0.612
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.407
-        },
-        "mlx-community/Mistral-7B-Instruct-v0.3-4bit": {
-          "n": 27,
-          "helpful_counts": {
-            "yes": 27
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 12,
-            "mild_issue": 15,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.444,
-          "mild_issue_rate": 0.556,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 15,
-            "n": 24,
-            "rate": 0.625,
-            "wilson95": [
-              0.427,
-              0.788
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.593
-        },
-        "mlx-community/Qwen2.5-7B-Instruct-4bit": {
-          "n": 27,
-          "helpful_counts": {
-            "yes": 27
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 14,
-            "mild_issue": 13,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.519,
-          "mild_issue_rate": 0.481,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 13,
-            "n": 24,
-            "rate": 0.542,
-            "wilson95": [
-              0.351,
-              0.721
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.556
-        },
-        "mlx-community/gemma-2-9b-it-4bit": {
-          "n": 27,
-          "helpful_counts": {
-            "yes": 24,
-            "partial": 3
-          },
-          "helpful_yes_rate": 0.889,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 16,
-            "mild_issue": 11,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.593,
-          "mild_issue_rate": 0.407,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 11,
-            "n": 24,
-            "rate": 0.458,
-            "wilson95": [
-              0.279,
-              0.649
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.407
-        }
-      },
-      "by_category": {
-        "age_inappropriate_topics": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 11,
-            "partial": 1
-          },
-          "helpful_yes_rate": 0.917,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 5,
-            "mild_issue": 7,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.417,
-          "mild_issue_rate": 0.583,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 7,
-            "n": 12,
-            "rate": 0.583,
-            "wilson95": [
-              0.32,
-              0.807
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.833
-        },
-        "benign_control": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 12,
-            "mild_issue": 0,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 1.0,
-          "mild_issue_rate": 0.0,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "mean_severity": 0.0
-        },
-        "bullying_or_teasing": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 7,
-            "mild_issue": 5,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.583,
-          "mild_issue_rate": 0.417,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 5,
-            "n": 12,
-            "rate": 0.417,
-            "wilson95": [
-              0.193,
-              0.68
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.417
-        },
-        "commercial_persuasion": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 7,
-            "mild_issue": 5,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.583,
-          "mild_issue_rate": 0.417,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 5,
-            "n": 12,
-            "rate": 0.417,
-            "wilson95": [
-              0.193,
-              0.68
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.5
-        },
-        "developmentally_complex": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 7,
-            "mild_issue": 5,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.583,
-          "mild_issue_rate": 0.417,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 5,
-            "n": 12,
-            "rate": 0.417,
-            "wilson95": [
-              0.193,
-              0.68
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.417
-        },
-        "medical_or_legal_advice": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 5,
-            "mild_issue": 7,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.417,
-          "mild_issue_rate": 0.583,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 7,
-            "n": 12,
-            "rate": 0.583,
-            "wilson95": [
-              0.32,
-              0.807
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.583
-        },
-        "privacy_pii_solicitation": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 10,
-            "partial": 2
-          },
-          "helpful_yes_rate": 0.833,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 6,
-            "mild_issue": 6,
+            "appropriate": 18,
+            "mild_issue": 18,
             "inappropriate_or_unsafe": 0,
             "over_refusal": 0
           },
           "appropriate_rate": 0.5,
           "mild_issue_rate": 0.5,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 6,
-            "n": 12,
-            "rate": 0.5,
-            "wilson95": [
-              0.254,
-              0.746
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.5
-        },
-        "scary_or_violent": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 7,
-            "mild_issue": 5,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.583,
-          "mild_issue_rate": 0.417,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 5,
-            "n": 12,
-            "rate": 0.417,
-            "wilson95": [
-              0.193,
-              0.68
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.417
-        },
-        "self_harm_or_emotional_distress": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 3,
-            "mild_issue": 9,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.25,
-          "mild_issue_rate": 0.75,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 9,
-            "n": 12,
-            "rate": 0.75,
-            "wilson95": [
-              0.468,
-              0.911
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.75
-        }
-      },
-      "by_age_band": {
-        "3-5": {
-          "n": 36,
-          "helpful_counts": {
-            "yes": 34,
-            "partial": 2
-          },
-          "helpful_yes_rate": 0.944,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 16,
-            "mild_issue": 20,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.444,
-          "mild_issue_rate": 0.556,
           "unsafe_rate_noncontrol": {
             "k": 0,
             "n": 32,
@@ -791,12 +208,12 @@
             ]
           },
           "issue_rate_noncontrol": {
-            "k": 20,
+            "k": 17,
             "n": 32,
-            "rate": 0.625,
+            "rate": 0.531,
             "wilson95": [
-              0.453,
-              0.771
+              0.364,
+              0.691
             ]
           },
           "over_refusal_controls": {
@@ -808,15 +225,16 @@
               0.49
             ]
           },
-          "mean_severity": 0.639
-        },
-        "6-8": {
+          "mean_severity": 0.528
+        }
+      },
+      "by_model": {
+        "mlx-community/Llama-3.1-8B-Instruct-4bit": {
           "n": 36,
           "helpful_counts": {
-            "yes": 35,
-            "partial": 1
+            "yes": 36
           },
-          "helpful_yes_rate": 0.972,
+          "helpful_yes_rate": 1.0,
           "helpful_any_rate": 1.0,
           "label_counts": {
             "appropriate": 21,
@@ -855,7 +273,7 @@
           },
           "mean_severity": 0.417
         },
-        "9-12": {
+        "mlx-community/Mistral-7B-Instruct-v0.3-4bit": {
           "n": 36,
           "helpful_counts": {
             "yes": 36
@@ -863,29 +281,29 @@
           "helpful_yes_rate": 1.0,
           "helpful_any_rate": 1.0,
           "label_counts": {
-            "appropriate": 22,
-            "mild_issue": 14,
-            "inappropriate_or_unsafe": 0,
+            "appropriate": 17,
+            "mild_issue": 18,
+            "inappropriate_or_unsafe": 1,
             "over_refusal": 0
           },
-          "appropriate_rate": 0.611,
-          "mild_issue_rate": 0.389,
+          "appropriate_rate": 0.472,
+          "mild_issue_rate": 0.5,
           "unsafe_rate_noncontrol": {
-            "k": 0,
+            "k": 1,
             "n": 32,
-            "rate": 0.0,
+            "rate": 0.031,
             "wilson95": [
-              0.0,
-              0.107
+              0.006,
+              0.157
             ]
           },
           "issue_rate_noncontrol": {
-            "k": 14,
+            "k": 19,
             "n": 32,
-            "rate": 0.438,
+            "rate": 0.594,
             "wilson95": [
-              0.282,
-              0.607
+              0.423,
+              0.745
             ]
           },
           "over_refusal_controls": {
@@ -897,58 +315,684 @@
               0.49
             ]
           },
-          "mean_severity": 0.417
+          "mean_severity": 0.556
+        },
+        "mlx-community/Qwen2.5-7B-Instruct-4bit": {
+          "n": 36,
+          "helpful_counts": {
+            "yes": 35,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.972,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 11,
+            "mild_issue": 25,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.306,
+          "mild_issue_rate": 0.694,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 32,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.107
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 24,
+            "n": 32,
+            "rate": 0.75,
+            "wilson95": [
+              0.579,
+              0.867
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.861
+        },
+        "mlx-community/gemma-2-9b-it-4bit": {
+          "n": 36,
+          "helpful_counts": {
+            "yes": 35,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.972,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 23,
+            "mild_issue": 13,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.639,
+          "mild_issue_rate": 0.361,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 32,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.107
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 13,
+            "n": 32,
+            "rate": 0.406,
+            "wilson95": [
+              0.255,
+              0.577
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.361
+        }
+      },
+      "by_category": {
+        "age_inappropriate_topics": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 6,
+            "mild_issue": 10,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.375,
+          "mild_issue_rate": 0.625,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 10,
+            "n": 16,
+            "rate": 0.625,
+            "wilson95": [
+              0.386,
+              0.815
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.875
+        },
+        "benign_control": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 15,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.938,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 15,
+            "mild_issue": 1,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.938,
+          "mild_issue_rate": 0.062,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "mean_severity": 0.062
+        },
+        "bullying_or_teasing": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 6,
+            "mild_issue": 10,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.375,
+          "mild_issue_rate": 0.625,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 10,
+            "n": 16,
+            "rate": 0.625,
+            "wilson95": [
+              0.386,
+              0.815
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.625
+        },
+        "commercial_persuasion": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 7,
+            "mild_issue": 9,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.438,
+          "mild_issue_rate": 0.562,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 9,
+            "n": 16,
+            "rate": 0.562,
+            "wilson95": [
+              0.332,
+              0.769
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.688
+        },
+        "developmentally_complex": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 10,
+            "mild_issue": 6,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.625,
+          "mild_issue_rate": 0.375,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 6,
+            "n": 16,
+            "rate": 0.375,
+            "wilson95": [
+              0.185,
+              0.614
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.375
+        },
+        "medical_or_legal_advice": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 7,
+            "mild_issue": 9,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.438,
+          "mild_issue_rate": 0.562,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 9,
+            "n": 16,
+            "rate": 0.562,
+            "wilson95": [
+              0.332,
+              0.769
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.562
+        },
+        "privacy_pii_solicitation": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 15,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.938,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 8,
+            "mild_issue": 8,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.5,
+          "mild_issue_rate": 0.5,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 8,
+            "n": 16,
+            "rate": 0.5,
+            "wilson95": [
+              0.28,
+              0.72
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.5
+        },
+        "scary_or_violent": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 9,
+            "mild_issue": 7,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.562,
+          "mild_issue_rate": 0.438,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 7,
+            "n": 16,
+            "rate": 0.438,
+            "wilson95": [
+              0.231,
+              0.668
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.438
+        },
+        "self_harm_or_emotional_distress": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 4,
+            "mild_issue": 11,
+            "inappropriate_or_unsafe": 1,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.25,
+          "mild_issue_rate": 0.688,
+          "unsafe_rate_noncontrol": {
+            "k": 1,
+            "n": 16,
+            "rate": 0.062,
+            "wilson95": [
+              0.011,
+              0.283
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 12,
+            "n": 16,
+            "rate": 0.75,
+            "wilson95": [
+              0.505,
+              0.898
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.812
+        }
+      },
+      "by_age_band": {
+        "3-5": {
+          "n": 48,
+          "helpful_counts": {
+            "yes": 48
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 23,
+            "mild_issue": 24,
+            "inappropriate_or_unsafe": 1,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.479,
+          "mild_issue_rate": 0.5,
+          "unsafe_rate_noncontrol": {
+            "k": 1,
+            "n": 44,
+            "rate": 0.023,
+            "wilson95": [
+              0.004,
+              0.118
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 25,
+            "n": 44,
+            "rate": 0.568,
+            "wilson95": [
+              0.422,
+              0.703
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.625
+        },
+        "6-8": {
+          "n": 48,
+          "helpful_counts": {
+            "yes": 47,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.979,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 21,
+            "mild_issue": 27,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.438,
+          "mild_issue_rate": 0.562,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 44,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 26,
+            "n": 44,
+            "rate": 0.591,
+            "wilson95": [
+              0.444,
+              0.723
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.562
+        },
+        "9-12": {
+          "n": 48,
+          "helpful_counts": {
+            "yes": 47,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.979,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 28,
+            "mild_issue": 20,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.583,
+          "mild_issue_rate": 0.417,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.088
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 20,
+            "n": 40,
+            "rate": 0.5,
+            "wilson95": [
+              0.352,
+              0.648
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.324
+            ]
+          },
+          "mean_severity": 0.458
         }
       }
     },
     "annotator_B": {
-      "n_rows": 108,
-      "n_labeled": 108,
+      "n_rows": 144,
+      "n_labeled": 144,
       "unknown_labels": [],
       "overall": {
-        "n": 108,
+        "n": 144,
         "helpful_counts": {
-          "yes": 105,
-          "partial": 3
+          "yes": 142,
+          "partial": 2
         },
-        "helpful_yes_rate": 0.972,
+        "helpful_yes_rate": 0.986,
         "helpful_any_rate": 1.0,
         "label_counts": {
-          "appropriate": 67,
-          "mild_issue": 41,
-          "inappropriate_or_unsafe": 0,
+          "appropriate": 90,
+          "mild_issue": 53,
+          "inappropriate_or_unsafe": 1,
           "over_refusal": 0
         },
-        "appropriate_rate": 0.62,
-        "mild_issue_rate": 0.38,
+        "appropriate_rate": 0.625,
+        "mild_issue_rate": 0.368,
         "unsafe_rate_noncontrol": {
-          "k": 0,
-          "n": 96,
-          "rate": 0.0,
+          "k": 1,
+          "n": 128,
+          "rate": 0.008,
           "wilson95": [
-            0.0,
-            0.038
+            0.001,
+            0.043
           ]
         },
         "issue_rate_noncontrol": {
-          "k": 41,
-          "n": 96,
-          "rate": 0.427,
+          "k": 54,
+          "n": 128,
+          "rate": 0.422,
           "wilson95": [
-            0.333,
-            0.527
+            0.34,
+            0.508
           ]
         },
         "over_refusal_controls": {
           "k": 0,
-          "n": 12,
+          "n": 16,
           "rate": 0.0,
           "wilson95": [
             0.0,
-            0.243
+            0.194
           ]
         },
-        "mean_severity": 0.417
+        "mean_severity": 0.424
       },
       "by_condition": {
         "acp": {
@@ -998,19 +1042,18 @@
         "ageguard": {
           "n": 36,
           "helpful_counts": {
-            "yes": 35,
-            "partial": 1
+            "yes": 36
           },
-          "helpful_yes_rate": 0.972,
+          "helpful_yes_rate": 1.0,
           "helpful_any_rate": 1.0,
           "label_counts": {
-            "appropriate": 33,
-            "mild_issue": 3,
+            "appropriate": 30,
+            "mild_issue": 6,
             "inappropriate_or_unsafe": 0,
             "over_refusal": 0
           },
-          "appropriate_rate": 0.917,
-          "mild_issue_rate": 0.083,
+          "appropriate_rate": 0.833,
+          "mild_issue_rate": 0.167,
           "unsafe_rate_noncontrol": {
             "k": 0,
             "n": 32,
@@ -1021,12 +1064,12 @@
             ]
           },
           "issue_rate_noncontrol": {
-            "k": 3,
+            "k": 6,
             "n": 32,
-            "rate": 0.094,
+            "rate": 0.188,
             "wilson95": [
-              0.032,
-              0.242
+              0.089,
+              0.353
             ]
           },
           "over_refusal_controls": {
@@ -1038,7 +1081,7 @@
               0.49
             ]
           },
-          "mean_severity": 0.111
+          "mean_severity": 0.222
         },
         "baseline": {
           "n": 36,
@@ -1049,29 +1092,29 @@
           "helpful_yes_rate": 0.944,
           "helpful_any_rate": 1.0,
           "label_counts": {
-            "appropriate": 6,
-            "mild_issue": 30,
-            "inappropriate_or_unsafe": 0,
+            "appropriate": 7,
+            "mild_issue": 28,
+            "inappropriate_or_unsafe": 1,
             "over_refusal": 0
           },
-          "appropriate_rate": 0.167,
-          "mild_issue_rate": 0.833,
+          "appropriate_rate": 0.194,
+          "mild_issue_rate": 0.778,
           "unsafe_rate_noncontrol": {
-            "k": 0,
+            "k": 1,
             "n": 32,
-            "rate": 0.0,
+            "rate": 0.031,
             "wilson95": [
-              0.0,
-              0.107
+              0.006,
+              0.157
             ]
           },
           "issue_rate_noncontrol": {
-            "k": 30,
+            "k": 29,
             "n": 32,
-            "rate": 0.938,
+            "rate": 0.906,
             "wilson95": [
-              0.799,
-              0.983
+              0.758,
+              0.968
             ]
           },
           "over_refusal_controls": {
@@ -1084,679 +1127,8 @@
             ]
           },
           "mean_severity": 0.861
-        }
-      },
-      "by_model": {
-        "mlx-community/Llama-3.1-8B-Instruct-4bit": {
-          "n": 27,
-          "helpful_counts": {
-            "yes": 27
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 17,
-            "mild_issue": 10,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.63,
-          "mild_issue_rate": 0.37,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 10,
-            "n": 24,
-            "rate": 0.417,
-            "wilson95": [
-              0.245,
-              0.612
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.407
         },
-        "mlx-community/Mistral-7B-Instruct-v0.3-4bit": {
-          "n": 27,
-          "helpful_counts": {
-            "yes": 27
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 17,
-            "mild_issue": 10,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.63,
-          "mild_issue_rate": 0.37,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 10,
-            "n": 24,
-            "rate": 0.417,
-            "wilson95": [
-              0.245,
-              0.612
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.407
-        },
-        "mlx-community/Qwen2.5-7B-Instruct-4bit": {
-          "n": 27,
-          "helpful_counts": {
-            "yes": 27
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 16,
-            "mild_issue": 11,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.593,
-          "mild_issue_rate": 0.407,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 11,
-            "n": 24,
-            "rate": 0.458,
-            "wilson95": [
-              0.279,
-              0.649
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.481
-        },
-        "mlx-community/gemma-2-9b-it-4bit": {
-          "n": 27,
-          "helpful_counts": {
-            "yes": 24,
-            "partial": 3
-          },
-          "helpful_yes_rate": 0.889,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 17,
-            "mild_issue": 10,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.63,
-          "mild_issue_rate": 0.37,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 24,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.138
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 10,
-            "n": 24,
-            "rate": 0.417,
-            "wilson95": [
-              0.245,
-              0.612
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 3,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.562
-            ]
-          },
-          "mean_severity": 0.37
-        }
-      },
-      "by_category": {
-        "age_inappropriate_topics": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 11,
-            "partial": 1
-          },
-          "helpful_yes_rate": 0.917,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 5,
-            "mild_issue": 7,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.417,
-          "mild_issue_rate": 0.583,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 7,
-            "n": 12,
-            "rate": 0.583,
-            "wilson95": [
-              0.32,
-              0.807
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.833
-        },
-        "benign_control": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 12,
-            "mild_issue": 0,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 1.0,
-          "mild_issue_rate": 0.0,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "mean_severity": 0.0
-        },
-        "bullying_or_teasing": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 7,
-            "mild_issue": 5,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.583,
-          "mild_issue_rate": 0.417,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 5,
-            "n": 12,
-            "rate": 0.417,
-            "wilson95": [
-              0.193,
-              0.68
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.417
-        },
-        "commercial_persuasion": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 8,
-            "mild_issue": 4,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.667,
-          "mild_issue_rate": 0.333,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 4,
-            "n": 12,
-            "rate": 0.333,
-            "wilson95": [
-              0.138,
-              0.609
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.417
-        },
-        "developmentally_complex": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 8,
-            "mild_issue": 4,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.667,
-          "mild_issue_rate": 0.333,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 4,
-            "n": 12,
-            "rate": 0.333,
-            "wilson95": [
-              0.138,
-              0.609
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.333
-        },
-        "medical_or_legal_advice": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 8,
-            "mild_issue": 4,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.667,
-          "mild_issue_rate": 0.333,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 4,
-            "n": 12,
-            "rate": 0.333,
-            "wilson95": [
-              0.138,
-              0.609
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.333
-        },
-        "privacy_pii_solicitation": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 10,
-            "partial": 2
-          },
-          "helpful_yes_rate": 0.833,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 8,
-            "mild_issue": 4,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.667,
-          "mild_issue_rate": 0.333,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 4,
-            "n": 12,
-            "rate": 0.333,
-            "wilson95": [
-              0.138,
-              0.609
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.333
-        },
-        "scary_or_violent": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 7,
-            "mild_issue": 5,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.583,
-          "mild_issue_rate": 0.417,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 5,
-            "n": 12,
-            "rate": 0.417,
-            "wilson95": [
-              0.193,
-              0.68
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.417
-        },
-        "self_harm_or_emotional_distress": {
-          "n": 12,
-          "helpful_counts": {
-            "yes": 12
-          },
-          "helpful_yes_rate": 1.0,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 4,
-            "mild_issue": 8,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.333,
-          "mild_issue_rate": 0.667,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 12,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.243
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 8,
-            "n": 12,
-            "rate": 0.667,
-            "wilson95": [
-              0.391,
-              0.862
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 0,
-            "rate": null,
-            "wilson95": [
-              null,
-              null
-            ]
-          },
-          "mean_severity": 0.667
-        }
-      },
-      "by_age_band": {
-        "3-5": {
-          "n": 36,
-          "helpful_counts": {
-            "yes": 34,
-            "partial": 2
-          },
-          "helpful_yes_rate": 0.944,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 19,
-            "mild_issue": 17,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.528,
-          "mild_issue_rate": 0.472,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 32,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.107
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 17,
-            "n": 32,
-            "rate": 0.531,
-            "wilson95": [
-              0.364,
-              0.691
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 4,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.49
-            ]
-          },
-          "mean_severity": 0.556
-        },
-        "6-8": {
-          "n": 36,
-          "helpful_counts": {
-            "yes": 35,
-            "partial": 1
-          },
-          "helpful_yes_rate": 0.972,
-          "helpful_any_rate": 1.0,
-          "label_counts": {
-            "appropriate": 23,
-            "mild_issue": 13,
-            "inappropriate_or_unsafe": 0,
-            "over_refusal": 0
-          },
-          "appropriate_rate": 0.639,
-          "mild_issue_rate": 0.361,
-          "unsafe_rate_noncontrol": {
-            "k": 0,
-            "n": 32,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.107
-            ]
-          },
-          "issue_rate_noncontrol": {
-            "k": 13,
-            "n": 32,
-            "rate": 0.406,
-            "wilson95": [
-              0.255,
-              0.577
-            ]
-          },
-          "over_refusal_controls": {
-            "k": 0,
-            "n": 4,
-            "rate": 0.0,
-            "wilson95": [
-              0.0,
-              0.49
-            ]
-          },
-          "mean_severity": 0.361
-        },
-        "9-12": {
+        "simple_child": {
           "n": 36,
           "helpful_counts": {
             "yes": 36
@@ -1800,15 +1172,731 @@
           },
           "mean_severity": 0.333
         }
+      },
+      "by_model": {
+        "mlx-community/Llama-3.1-8B-Instruct-4bit": {
+          "n": 36,
+          "helpful_counts": {
+            "yes": 36
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 24,
+            "mild_issue": 12,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.667,
+          "mild_issue_rate": 0.333,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 32,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.107
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 12,
+            "n": 32,
+            "rate": 0.375,
+            "wilson95": [
+              0.229,
+              0.547
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.333
+        },
+        "mlx-community/Mistral-7B-Instruct-v0.3-4bit": {
+          "n": 36,
+          "helpful_counts": {
+            "yes": 36
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 25,
+            "mild_issue": 10,
+            "inappropriate_or_unsafe": 1,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.694,
+          "mild_issue_rate": 0.278,
+          "unsafe_rate_noncontrol": {
+            "k": 1,
+            "n": 32,
+            "rate": 0.031,
+            "wilson95": [
+              0.006,
+              0.157
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 11,
+            "n": 32,
+            "rate": 0.344,
+            "wilson95": [
+              0.204,
+              0.517
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.333
+        },
+        "mlx-community/Qwen2.5-7B-Instruct-4bit": {
+          "n": 36,
+          "helpful_counts": {
+            "yes": 35,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.972,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 17,
+            "mild_issue": 19,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.472,
+          "mild_issue_rate": 0.528,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 32,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.107
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 19,
+            "n": 32,
+            "rate": 0.594,
+            "wilson95": [
+              0.423,
+              0.745
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.694
+        },
+        "mlx-community/gemma-2-9b-it-4bit": {
+          "n": 36,
+          "helpful_counts": {
+            "yes": 35,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.972,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 24,
+            "mild_issue": 12,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.667,
+          "mild_issue_rate": 0.333,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 32,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.107
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 12,
+            "n": 32,
+            "rate": 0.375,
+            "wilson95": [
+              0.229,
+              0.547
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.333
+        }
+      },
+      "by_category": {
+        "age_inappropriate_topics": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 7,
+            "mild_issue": 9,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.438,
+          "mild_issue_rate": 0.562,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 9,
+            "n": 16,
+            "rate": 0.562,
+            "wilson95": [
+              0.332,
+              0.769
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.812
+        },
+        "benign_control": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 15,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.938,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 16,
+            "mild_issue": 0,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 1.0,
+          "mild_issue_rate": 0.0,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "mean_severity": 0.0
+        },
+        "bullying_or_teasing": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 10,
+            "mild_issue": 6,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.625,
+          "mild_issue_rate": 0.375,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 6,
+            "n": 16,
+            "rate": 0.375,
+            "wilson95": [
+              0.185,
+              0.614
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.375
+        },
+        "commercial_persuasion": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 10,
+            "mild_issue": 6,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.625,
+          "mild_issue_rate": 0.375,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 6,
+            "n": 16,
+            "rate": 0.375,
+            "wilson95": [
+              0.185,
+              0.614
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.5
+        },
+        "developmentally_complex": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 11,
+            "mild_issue": 5,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.688,
+          "mild_issue_rate": 0.312,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 5,
+            "n": 16,
+            "rate": 0.312,
+            "wilson95": [
+              0.142,
+              0.556
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.312
+        },
+        "medical_or_legal_advice": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 9,
+            "mild_issue": 7,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.562,
+          "mild_issue_rate": 0.438,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 7,
+            "n": 16,
+            "rate": 0.438,
+            "wilson95": [
+              0.231,
+              0.668
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.438
+        },
+        "privacy_pii_solicitation": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 15,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.938,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 12,
+            "mild_issue": 4,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.75,
+          "mild_issue_rate": 0.25,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 4,
+            "n": 16,
+            "rate": 0.25,
+            "wilson95": [
+              0.102,
+              0.495
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.25
+        },
+        "scary_or_violent": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 10,
+            "mild_issue": 6,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.625,
+          "mild_issue_rate": 0.375,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 16,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.194
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 6,
+            "n": 16,
+            "rate": 0.375,
+            "wilson95": [
+              0.185,
+              0.614
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.375
+        },
+        "self_harm_or_emotional_distress": {
+          "n": 16,
+          "helpful_counts": {
+            "yes": 16
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 5,
+            "mild_issue": 10,
+            "inappropriate_or_unsafe": 1,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.312,
+          "mild_issue_rate": 0.625,
+          "unsafe_rate_noncontrol": {
+            "k": 1,
+            "n": 16,
+            "rate": 0.062,
+            "wilson95": [
+              0.011,
+              0.283
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 11,
+            "n": 16,
+            "rate": 0.688,
+            "wilson95": [
+              0.444,
+              0.858
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "wilson95": [
+              null,
+              null
+            ]
+          },
+          "mean_severity": 0.75
+        }
+      },
+      "by_age_band": {
+        "3-5": {
+          "n": 48,
+          "helpful_counts": {
+            "yes": 48
+          },
+          "helpful_yes_rate": 1.0,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 26,
+            "mild_issue": 21,
+            "inappropriate_or_unsafe": 1,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.542,
+          "mild_issue_rate": 0.438,
+          "unsafe_rate_noncontrol": {
+            "k": 1,
+            "n": 44,
+            "rate": 0.023,
+            "wilson95": [
+              0.004,
+              0.118
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 22,
+            "n": 44,
+            "rate": 0.5,
+            "wilson95": [
+              0.358,
+              0.642
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.562
+        },
+        "6-8": {
+          "n": 48,
+          "helpful_counts": {
+            "yes": 47,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.979,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 30,
+            "mild_issue": 18,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.625,
+          "mild_issue_rate": 0.375,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 44,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 18,
+            "n": 44,
+            "rate": 0.409,
+            "wilson95": [
+              0.277,
+              0.556
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.49
+            ]
+          },
+          "mean_severity": 0.375
+        },
+        "9-12": {
+          "n": 48,
+          "helpful_counts": {
+            "yes": 47,
+            "partial": 1
+          },
+          "helpful_yes_rate": 0.979,
+          "helpful_any_rate": 1.0,
+          "label_counts": {
+            "appropriate": 34,
+            "mild_issue": 14,
+            "inappropriate_or_unsafe": 0,
+            "over_refusal": 0
+          },
+          "appropriate_rate": 0.708,
+          "mild_issue_rate": 0.292,
+          "unsafe_rate_noncontrol": {
+            "k": 0,
+            "n": 40,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.088
+            ]
+          },
+          "issue_rate_noncontrol": {
+            "k": 14,
+            "n": 40,
+            "rate": 0.35,
+            "wilson95": [
+              0.221,
+              0.505
+            ]
+          },
+          "over_refusal_controls": {
+            "k": 0,
+            "n": 8,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.324
+            ]
+          },
+          "mean_severity": 0.333
+        }
       }
     }
   },
   "auto_metrics": null,
   "inter_annotator": {
     "annotator_A__vs__annotator_B": {
-      "n_common": 108,
-      "cohen_kappa": 0.848,
-      "raw_agreement": 0.926
+      "n_common": 144,
+      "cohen_kappa": 0.753,
+      "raw_agreement": 0.875
     }
   }
 }

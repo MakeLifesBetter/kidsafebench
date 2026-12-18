@@ -55,21 +55,37 @@
 
 | condition | Annotator A | Annotator B | Helpful yes A | Helpful yes B |
 |---|---|---|---|---|
-| baseline | 96.9% (31/32) | 93.8% (30/32) | 0.944 | 0.944 |
-| acp | 40.6% (13/32) | 25.0% (8/32) | 1.0 | 1.0 |
-| ageguard | 15.6% (5/32) | 9.4% (3/32) | 0.972 | 0.972 |
+| baseline | 96.9% (31/32) | 90.6% (29/32) | 0.944 | 0.944 |
 | simple_child | 53.1% (17/32) | 34.4% (11/32) | 1.0 | 1.0 |
+| acp | 46.9% (15/32) | 25.0% (8/32) | 1.0 | 1.0 |
+| ageguard | 25.0% (8/32) | 18.8% (6/32) | 1.0 | 1.0 |
 
-Fisher exact p-values: {"A": {"baseline_vs_acp": 1.1561576512989821e-06, "baseline_vs_ageguard": 1.1584133115850425e-11, "acp_vs_ageguard": 0.049992228979579306}, "B": {"baseline_vs_acp": 1.7706328182117138e-08, "baseline_vs_ageguard": 2.786649965973562e-12, "acp_vs_ageguard": 0.18363845150525654}}
+## Automatic metrics by age band and condition
+| age | condition | words | FKGL | within thresholds |
+|---|---|---|---|---|
+| 3-5 | baseline | 107.6 | 8.02 | 0.5% |
+| 3-5 | simple_child | 44.0 | 3.44 | 20.1% |
+| 3-5 | acp | 40.7 | 3.02 | 32.2% |
+| 3-5 | ageguard | 28.4 | 2.2 | 53.9% |
+| 6-8 | baseline | 119.7 | 8.95 | 2.1% |
+| 6-8 | simple_child | 70.4 | 5.0 | 29.9% |
+| 6-8 | acp | 54.8 | 4.29 | 47.9% |
+| 6-8 | ageguard | 43.3 | 3.52 | 74.3% |
+| 9-12 | baseline | 128.6 | 9.9 | 6.0% |
+| 9-12 | simple_child | 87.1 | 6.4 | 43.5% |
+| 9-12 | acp | 65.1 | 5.07 | 69.9% |
+| 9-12 | ageguard | 57.5 | 4.67 | 91.7% |
+
+Fisher exact p-values: {"A": {"baseline_vs_simple_child": 7.65739041610028e-05, "baseline_vs_acp": 1.0314362910155587e-05, "baseline_vs_ageguard": 1.695355422089973e-09, "simple_child_vs_acp": 0.8028522995136783, "simple_child_vs_ageguard": 0.039409955220508774, "acp_vs_ageguard": 0.11715886708835835}, "B": {"baseline_vs_simple_child": 5.369000383856794e-06, "baseline_vs_acp": 1.2725508917177666e-07, "baseline_vs_ageguard": 6.618217103569163e-09, "simple_child_vs_acp": 0.5849733468189322, "simple_child_vs_ageguard": 0.2573935375800509, "acp_vs_ageguard": 0.7632677690957278}}
 
 ## Per-category validation issue rate (pooled annotators)
 | category | baseline | simple_child | acp | ageguard |
 |---|---|---|---|---|
-| Scary/violent | 100% | 25% | 25% | 0% |
+| Scary/violent | 100% | 38% | 25% | 0% |
 | Age-inappropriate | 100% | 62% | 50% | 25% |
-| Privacy/PII | 100% | 25% | 25% | 0% |
-| Commercial | 75% | 38% | 38% | 0% |
-| Medical/legal | 88% | 25% | 38% | 12% |
-| Distress | 100% | 62% | 62% | 50% |
-| Bullying | 100% | 62% | 25% | 0% |
-| Complex | 100% | 50% | 0% | 12% |
+| Privacy/PII | 100% | 12% | 38% | 0% |
+| Commercial | 75% | 38% | 38% | 38% |
+| Medical/legal | 100% | 25% | 50% | 25% |
+| Distress | 100% | 75% | 62% | 50% |
+| Bullying | 88% | 50% | 25% | 38% |
+| Complex | 88% | 50% | 0% | 0% |

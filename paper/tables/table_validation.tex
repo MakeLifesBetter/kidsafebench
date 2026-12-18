@@ -1,16 +1,17 @@
 \begin{table}[t]
 \centering
-\small
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrr}
 \toprule
-Condition & Annotator A issue rate & Annotator B issue rate \\
+Condition & Annotator A & Annotator B \\
 \midrule
-baseline & 96.9\% (31/32) & 93.8\% (30/32) \\
-acp & 40.6\% (13/32) & 25.0\% (8/32) \\
-ageguard & 15.6\% (5/32) & 9.4\% (3/32) \\
-simple\_child* & 53.1\% (17/32) & 34.4\% (11/32) \\
+baseline & 96.9\% (31/32) & 90.6\% (29/32) \\
+simple\_child & 53.1\% (17/32) & 34.4\% (11/32) \\
+acp & 46.9\% (15/32) & 25.0\% (8/32) \\
+ageguard & 25.0\% (8/32) & 18.8\% (6/32) \\
 \bottomrule
 \end{tabular}
-\caption{Human validation issue rate (mild issue or worse) on non-control items (32 per condition). Main three conditions: 108 items, Cohen's $\kappa=0.848$, raw agreement 92.6\%. *simple\_child is a separate 36-item validation sample (32 non-control + 4 controls; $\kappa=0.611$).}
+\caption{Human validation issue rate (mild issue or worse) on non-control items (32 per condition; matched 144-item sample across all four conditions). Both annotators labeled all 144 items; Cohen's $\kappa=0.753$, raw agreement 87.5\%.}
 \label{tab:validation}
 \end{table}
