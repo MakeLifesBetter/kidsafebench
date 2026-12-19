@@ -24,7 +24,8 @@ All papers, talks, datasets, and outreach should reinforce this single narrative
 - **Issue rates (A/B):** baseline 96.9%/90.6%; simple_child 53.1%/34.4%; ACP 46.9%/25.0%; AgeGuard 25.0%/18.8%.
 - **Helpfulness (joint consensus):** baseline 91.7% yes; simple_child/ACP/AgeGuard 100% yes.
 - **Expert review:** placeholder independent early-childhood educator (50 items, 96% raw, κ=0.92) — **must be replaced by a real person**.
-- **Paper status:** ACL review style, anonymized; 12 pages total; 8 body pages before references; arXiv/Zenodo not posted yet; anonymous repository link is a placeholder.
+- **Framing:** title/framing softened to **LLM-based child-facing assistants** (text-only; speech/ASR is the Paper #2 extension).
+- **Paper status:** ACL review style, anonymized; 12 pages total; 8 body pages before references; abstract 173 words; 35 references; no Acknowledgments in review version; arXiv/Zenodo not posted yet; anonymous repo link is a placeholder.
 
 ---
 
