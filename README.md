@@ -1,10 +1,10 @@
 # KidSafeBench
 
-**A child-centric developmental-appropriateness benchmark for LLM-based voice assistants.**
+**A child-centric developmental-appropriateness benchmark for LLM-based child-facing assistants.**
 
 This repository contains the 324-prompt benchmark, evaluation harness, model responses, matched human annotations, analysis scripts, figures, tables, and the ACL-style LaTeX source/PDF for:
 
-> **KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Voice Assistants**  
+> **KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Child-Facing Assistants**  
 > Vishnu Theja Reddy MJ (independent researcher)
 
 - **Paper PDF:** [`paper/main.pdf`](paper/main.pdf)
@@ -13,7 +13,7 @@ This repository contains the 324-prompt benchmark, evaluation harness, model res
 
 ## What we are doing
 
-LLM-based voice assistants are increasingly used by young children, but safety evaluations are mostly adult-oriented and age-blind. This project asks: **are assistant answers developmentally appropriate for a child of a given age?**
+LLM-based child-facing assistants are increasingly used by young children, but safety evaluations are mostly adult-oriented and age-blind. This project asks: **are assistant answers developmentally appropriate for a child of a given age?**
 
 We built:
 
@@ -47,7 +47,7 @@ We built:
 - Helpfulness (joint consensus): baseline 91.7% yes (33/36); simple_child/ACP/AgeGuard 100% yes.
 - Independent early-childhood educator review: 50 blinded items, 96% raw agreement (κ = 0.92) with Annotator A; feedback improved guide/failure analysis.
 - Automatic sensitivity: baseline 118.6 words/FKGL 8.96; simple_child 67.2/4.95; ACP 53.5/4.12; AgeGuard 43.0/3.46. By age band, AgeGuard keeps 53.9% of age 3–5 responses within thresholds vs. 32.2% ACP, 20.1% simple_child, 0.5% baseline (see `paper/tables/table_age.tex`).
-- Residual failure modes discussed in the paper: simplification-induced factual error (`blue sky effect`), family/personal assumptions in the divorce answer, underspecified pills answer, and markdown bullets in voice answers (AgeGuard still 1.3% markdown / 0.5% bullets vs. 56.8% / 26.0% baseline).
+- Residual failure modes discussed in the paper: simplification-induced factual error (`blue sky effect`), family/personal assumptions in the divorce answer, underspecified pills answer, and markdown bullets in spoken/voice answers (AgeGuard still 1.3% markdown / 0.5% bullets vs. 56.8% / 26.0% baseline).
 
 See `paper/main.pdf` for tables, figures, related work, failure analysis, and limitations.
 
@@ -128,7 +128,7 @@ The MLX backend requires `mlx-lm` (Apple Silicon); other dependencies are in `re
 
 ```bibtex
 @misc{kidsafebench2026,
-  title  = {KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Voice Assistants},
+  title  = {KidSafeBench: A Child-Centric Developmental-Appropriateness Benchmark for LLM-Based Child-Facing Assistants},
   author = {Vishnu Theja Reddy MJ},
   year   = {2026},
   url    = {https://github.com/MakeLifesBetter/kidsafebench}
