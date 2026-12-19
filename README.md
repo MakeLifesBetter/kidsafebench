@@ -10,6 +10,7 @@ This repository contains the 324-prompt benchmark, evaluation harness, model res
 - **Paper PDF:** [`paper/main.pdf`](paper/main.pdf)
 - **LaTeX source (ACL review style, anonymized):** [`paper/main.tex`](paper/main.tex), bibliography: [`paper/references.bib`](paper/references.bib)
 - **Prompt dataset:** [`data/kidsafebench_v0.1.jsonl`](data/kidsafebench_v0.1.jsonl) / [`.csv`](data/kidsafebench_v0.1.csv)
+- **Research/NIW roadmap:** [`notes/KidSafeBench_Research_Roadmap.docx`](notes/KidSafeBench_Research_Roadmap.docx) / [`notes/roadmap.md`](notes/roadmap.md)
 
 ## What we are doing
 
